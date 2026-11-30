@@ -190,6 +190,8 @@ section.cat{margin-bottom:44px;}
   margin-bottom:10px;
 }
 .member-name{font-size:16px;font-weight:700;}
+.member-name a,.cname a{color:inherit;text-decoration:none;border-bottom:1px dotted var(--ink-dim);}
+.member-name a:hover,.cname a:hover{border-bottom-style:solid;}
 .chip{
   font-size:11.5px;
   padding:3px 9px;
@@ -201,6 +203,7 @@ section.cat{margin-bottom:44px;}
 .chip.ppp{background:var(--ppp-bg);color:var(--ppp);}
 .chip.jp{background:var(--jp-bg);color:var(--jp);}
 .chip.meta{background:var(--surface-2);color:var(--ink-dim);font-weight:500;}
+.chip.chair{background:var(--stance-support-bg);color:var(--stance-support);font-weight:700;}
 .stance-tag{
   font-size:11.5px;
   padding:3px 9px;
@@ -351,6 +354,14 @@ details.quotes[open] summary::before{transform:rotate(90deg);}
 .st.withdrawn{background:var(--stance-caution-bg);color:var(--stance-caution);}
 .st.advanced{background:var(--stance-mixed-bg);color:var(--stance-mixed);}
 .st.support{background:var(--stance-support-bg);color:var(--stance-support);}
+/* 출처 칩. 판정 칩(본문 적중·참고)과 나란히 서므로, 채우지 않고 테두리만 둘러
+   무게를 낮춘다 — 어디서 왔는지는 맥락이지 판정이 아니다. */
+.st.src-gov,.st.src-assembly,.st.src-local{
+  background:transparent;
+  border:1px solid var(--line, #d8d8d8);
+  color:var(--muted, #666);
+  font-weight:600;
+}
 .ind{
   display:inline-block;
   font-size:10px;
@@ -452,11 +463,18 @@ table.dg-table td.dg-kind{white-space:nowrap;}
   <h1>개인형 이동수단(PM) 법안 스탠스 트래커</h1>
   <p class="subtitle">국회 열린국회정보 Open API(회의록·국회의원 인적사항)로 수집한 21~22대 국토위·법사위 회의록 원문을 바탕으로, 개인형 이동수단(PM/전동킥보드) 관련 법안에 대한 의원별 발언과 스탠스를 정리했습니다.</p>
   <div class="scope-note">
-    <b>기준일: 2026-08-10</b>
+    <b>기준일: 2026-11-17</b>
     <ul class="changelog">
-      <li>"시행령·하위법령" 탭 신설 — 현행 도로교통법 시행령의 PM 관련 별표 조문 8건과 시행규칙 조문을 먼저 배치하고, 아직 제정 전인 PM기본법 관련 내용(위임조항 40건)은 참고자료로 하단에 분리</li>
-      <li><b>DD20688 진행상황 정정</b> — 기존에 "2026-04-29 소위 의결"로 적혀 있었으나 사실과 다름. 회의록·의안정보 원문 확인 결과 2025-12-17 국토위 대안 의결 → 2026-01-08 법사위 체계자구 심사 <b>반려</b> → 교통소위 재심사 2회(04-21, 04-29) <b>모두 계속심사</b>로, 소위를 통과하지 못한 상태</li>
-      <li>2026-04-29 교통소위에 보고된 <b>전문위원 수정안</b> 변경점 9건 추가 — 연구개발 지원 조항 삭제, 교육이수 확인 → <b>운전면허 보유 확인</b>으로 교체, 운전자격확인시스템 신설, 과태료 대상 확대 등. 영향받는 위임조항에는 변경 표시를 달았음</li>
+      <li><b>"시행령·하위법령" 탭 신설</b> — 현행 도로교통법 시행령의 PM 관련 별표 조문 8건과 시행규칙 조문을 먼저 배치하고, 아직 제정 전인 PM기본법 관련 내용(위임조항 40건)은 참고자료로 하단에 분리했습니다. 2026-04-29 교통소위에 보고된 <b>전문위원 수정안</b> 변경점 9건(연구개발 지원 조항 삭제, 교육이수 확인 → <b>운전면허 보유 확인</b>으로 교체, 운전자격확인시스템 신설, 과태료 대상 확대 등)도 함께 정리하고, 영향받는 위임조항에는 변경 표시를 달았습니다.</li>
+      <li><b>DD20688 진행상황 정정</b> — 기존에 "2026-04-29 소위 의결, 전체회의 상정 대기"로 적혀 있었으나 회의록·의안정보 원문과 다릅니다. 2025-12-17 국토위 대안 의결 → 2026-01-08 법사위 체계자구 심사 <b>반려</b> → 교통소위 재심사 2회(04-21, 04-29) <b>모두 계속심사</b>로, 소위를 통과하지 못한 상태입니다(관련 법 현황 탭의 DD20688 카드도 함께 정정).</li>
+      <li><b>행안위 3건, 상정에서 심사 단계로</b> — 2026-11-16 행안위 전체회의 제11차에 올랐던 도로교통법 2건(<b>2219322</b> 서명옥, <b>2219714</b> 김태호)과 자전거법 1건(<b>2220424</b> 이준석)이 모두 <b>소관위 접수 → 소관위 심사중</b>으로 바뀌었습니다. 같은 날 국토위 PM 제정법 14건이 상정만 되고 멈춘 것과 대비됩니다 — <b>개정법 쪽이 먼저 움직이고 있습니다</b>. 이 회의 회의록은 아직 등록되지 않아("내려받을 원본 회의록 파일이 등록되지 않았습니다") 무슨 논의가 오갔는지는 확인하지 못했습니다. 2026-11-17 행안위 <b>법안심사제1소위 제3차</b>가 열립니다 — 이 3건이 거기 올랐는지는 아직 확인되지 않았습니다.</li>
+      <li><b>PM 제정법 14건, 11개월 만에 소위 의사일정 복귀 — 다만 심사는 안 했습니다</b> — 2026-11-11 국토위 교통법안심사소위 제1차 의사일정 <b>제25~38항</b>에 PM 제정법 14건이 올랐습니다. 그러나 회의록 본문에 '개인형'·'이동수단'·'킥보드'가 <b>한 번도 나오지 않습니다</b>. 앞 안건(항공·철도·교통기본법)에서 시간이 다 가고, 소위원장 정동만 의원이 "내용이 방대하니 충분히 숙고할 시간을 갖자"며 12시 29분에 산회했습니다. <b>상정 ≠ 심사 시작</b>이라는 점을 분명히 해 둡니다 — 실질 심사는 다음 소위로 넘어갔습니다. (회의록 원문 확인)</li>
+      <li><b>행안위도 PM 인접 법안을 안건에 올렸습니다</b> — 2026-11-16 행정안전위원회 전체회의 제11차 안건에 도로교통법 2건(제230항 <b>2219322</b> 서명옥, 제234항 <b>2219714</b> 김태호)과 자전거법 1건(제24항 <b>2220424</b> 이준석)이 포함됐습니다. 국토위(제정법)와 행안위(도로교통법·자전거법)가 같은 주에 동시에 움직인 첫 사례입니다.</li>
+      <li><b>2221403</b>(도로교통법, 조승환의원 대표발의) 진행단계 반영 — 발의 → <b>소관위 접수</b>. 9월에는 ALLBILL에 없어 '발의'로 뒀던 건입니다.</li>
+      <li><b>2026 국정감사 발언 반영(회의록 미공개)</b> — 김미애 의원이 지바이크 윤종수 대표를 참고인으로 불러 <b>수익자 부담 원칙에 따른 사업자 주차관리 비용 분담</b>을 요구한 질의, 복기왕 간사의 <b>"하반기 PM 법안 최우선순위 처리"</b> 발언, 국토부 장관의 <b>"현행법 체계에서도 충분히 관리"</b> 답변을 각 카드에 올렸습니다. 해당 국정감사 회의록이 아직 Open API에 올라오지 않아 <span class="ind">미확인</span>으로 표시했습니다 — 회의록 키워드 스캔이 제22대 국정감사(VCONFAPIGCONFLIST)를 보고 있으므로 공개되면 자동으로 잡히고, 그때 원문으로 교체해야 합니다.</li>
+      <li><b>국토부 PM 소관 라인 교체</b> — PM법 실무를 다뤘던 <b>홍지선 제2차관이 장관으로 승진</b>(2026-08-30 지명 → 9월 임명), 제2차관은 <b>정의경 국토도시실장이 내부 승진</b>(2026-10-01). 국정감사 답변자가 홍지선 장관으로 특정되면서, "현행법으로 충분히 관리" 답변의 무게가 달라졌습니다 — 실무를 직접 하던 사람의 판단입니다.</li>
+      <li><b>국토위 소위원회 구성 확정 반영</b> — 4개 소위 명단을 등재하고, 교통법안심사소위 12명을 ①②번 카테고리로 분리했습니다(스탠스 O 7명 / X 5명). 그동안 "소위 명단 대기"로 비어 있던 자리입니다. 교통소위원장은 정동만 의원, 직전 심사를 이끈 복기왕 의원은 국토법안심사소위원장으로 이동했습니다.</li>
+      <li>장경태 의원 소속 정당 정정 — 더불어민주당 → <b>무소속</b> (2026-03 탈당). 자동 감지가 정당 변동을 추적하지 않아 그동안 구버전으로 남아 있었습니다.</li>
       <li>스탠스 분류 기준을 PM업계 우호도 중심으로 재정의 (전용면허·나이인증·산업활성화·과잉규제 비판 = 우호 / 기존면허·관리·안전강화 = 비우호)</li>
       <li>각 카테고리 내 정렬을 우호도+발언량 가중치 기준으로 재배치</li>
       <li>기관·실무진 카테고리에 부산광역시 추가, 6·7번 카테고리 순서 교체</li>
@@ -470,32 +488,182 @@ table.dg-table td.dg-kind{white-space:nowrap;}
   <button class="view-tab active" data-view="members" onclick="pmSwitchView('members')">국회의원·기관 현황</button>
   <button class="view-tab" data-view="bills" onclick="pmSwitchView('bills')">관련 법 현황 <span class="view-tab-count">47</span></button>
   <button class="view-tab" data-view="decree" onclick="pmSwitchView('decree')">시행령·하위법령 <span class="view-tab-count">11</span></button>
+  <button class="view-tab" data-view="notices" onclick="pmSwitchView('notices')">정부 입법예고 <span class="view-tab-count" id="notice-count">·</span></button>
 </div>
 
 <div id="view-members">
 
 <div class="summary-grid">
-  <div class="summary-cell pending"><span class="num">–</span><span class="lbl">① 교통소위·스탠스 O</span></div>
-  <div class="summary-cell pending"><span class="num">–</span><span class="lbl">② 교통소위·스탠스 X</span></div>
-  <div class="summary-cell"><span class="num">18</span><span class="lbl">③ 국토위·스탠스 O</span></div>
-  <div class="summary-cell"><span class="num">12</span><span class="lbl">④ 국토위·스탠스 X</span></div>
+  <div class="summary-cell"><span class="num">7</span><span class="lbl">① 교통소위·스탠스 O</span></div>
+  <div class="summary-cell"><span class="num">5</span><span class="lbl">② 교통소위·스탠스 X</span></div>
+  <div class="summary-cell"><span class="num">11</span><span class="lbl">③ 국토위·스탠스 O</span></div>
+  <div class="summary-cell"><span class="num">7</span><span class="lbl">④ 국토위·스탠스 X</span></div>
   <div class="summary-cell"><span class="num">32</span><span class="lbl">⑤ 타위원회·스탠스 O</span></div>
   <div class="summary-cell"><span class="num">13</span><span class="lbl">⑥ 기타(재선실패 등)</span></div>
   <div class="summary-cell"><span class="num">6</span><span class="lbl">⑦ 비의원 기관</span></div>
 </div>
-<style>.summary-grid{grid-template-columns:repeat(7,1fr);}@media (max-width:640px){.summary-grid{grid-template-columns:repeat(3,1fr);}}</style>
+<style>.summary-grid{grid-template-columns:repeat(7,1fr);}@media (max-width:640px){.summary-grid{grid-template-columns:repeat(3,1fr);}}
+.subc-box{border:1px solid var(--line);border-radius:10px;padding:0;margin:16px 0;overflow:hidden;}
+.subc-box>summary{cursor:pointer;padding:12px 16px;font-size:13.5px;font-weight:700;background:var(--surface-2);list-style:none;}
+.subc-box>summary::-webkit-details-marker{display:none;}
+.subc-box>summary::before{content:"▸ ";color:var(--ink-dim);}
+.subc-box[open]>summary::before{content:"▾ ";}
+.subc-wrap{overflow-x:auto;}
+.subc-table{width:100%;border-collapse:collapse;font-size:12px;min-width:560px;}
+.subc-table th,.subc-table td{border-top:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;line-height:1.6;}
+.subc-table th{font-weight:700;color:var(--ink-dim);white-space:nowrap;}
+.subc-table tr.focus td{background:var(--stance-support-bg);}
+.subc-table .subc-name{font-weight:700;white-space:nowrap;}
+.subc-chair{font-weight:700;}
+.subc-foot{font-size:11.5px;color:var(--ink-dim);padding:10px 16px;border-top:1px solid var(--line);}</style>
+
+<details class="subc-box" open>
+  <summary>국토교통위원회 소위원회 구성 (2026-08 확정) — 교통법안심사소위가 PM 법안 심사 소위</summary>
+  <div class="subc-wrap">
+  <table class="subc-table">
+    <tr><th>소위원회</th><th>더불어민주당</th><th>국민의힘</th><th>비교섭단체</th></tr>
+    <tr>
+      <td class="subc-name">국토법안심사<br>소위원회</td>
+      <td><span class="subc-chair">복기왕(위원장)</span>, 김남근, 모경종, 안태준, 염태영, 조인철, 허영</td>
+      <td>김미애, 김은혜, 김정재, 김종양, 정희용</td>
+      <td>윤종오</td>
+    </tr>
+    <tr class="focus">
+      <td class="subc-name">교통법안심사<br>소위원회</td>
+      <td>강득구, 부승찬, 윤종군, 이용선, 장종태, 정일영</td>
+      <td><span class="subc-chair">정동만(위원장)</span>, 강대식, 신성범, 유상범</td>
+      <td>장경태, 황운하</td>
+    </tr>
+    <tr>
+      <td class="subc-name">예산결산기금심사<br>소위원회</td>
+      <td>김남근, 문정복, 염태영, 전용기, 정일영, 조인철, 황희</td>
+      <td><span class="subc-chair">엄태영(위원장)</span>, 김미애, 김은혜, 김종양, 정희용</td>
+      <td>황운하</td>
+    </tr>
+    <tr>
+      <td class="subc-name">청원심사<br>소위원회</td>
+      <td><span class="subc-chair">문정복(위원장)</span>, 윤종군, 이용선, 전용기, 황희</td>
+      <td>강대식, 김정재, 신성범, 유상범</td>
+      <td>장경태</td>
+    </tr>
+  </table>
+  </div>
+  <p class="subc-foot">PM 제정법·도로교통법 개정안은 <b>교통법안심사소위원회</b>에서 축조심사·의결됩니다(표시된 행). 이 12명이 위 ①②번 카테고리를 구성합니다. 직전 심사(2025-12~2026-04)를 이끈 복기왕 의원은 이번 구성에서 국토법안심사소위원장으로 이동해 교통소위에서 빠졌습니다.<br>비교섭단체 칸은 소속 정당이 교섭단체가 아닌 위원입니다 — 윤종오(진보당), 황운하(조국혁신당), <b>장경태(무소속, 2026-03 더불어민주당 탈당)</b>.</p>
+</details>
 
 <!-- CATEGORY 1 -->
 <section class="cat">
   <div class="cat-head">
     <span class="cat-num">01</span>
     <h2 class="cat-title">현재 국토위 + 교통소위 소속 · PM 스탠스 있음</h2>
-    <span class="cat-desc">교통소위 명단 대기</span>
+    <span class="cat-desc">7명 · 2026-08 소위 구성 확정</span>
   </div>
-  <div class="pending-box">
-    소위원회 단위 소속 정보가 Open API에 없어 비어 있습니다.<br>
-    소위 명단이 확보되면 <b>③번(국토위·스탠스 O)</b> 중 교통소위 소속인 사람이 자동으로 여기로 이동합니다.
-    <div><button class="update-btn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>교통소위 명단 업데이트</button></div>
+  <p class="note-inline">국토교통위원회 <b>교통법안심사소위원회</b> 위원 12명 중 PM 관련 스탠스가 확인된 7명입니다. PM 법안을 실제로 축조심사·의결하는 소위라, 접촉 우선순위가 가장 높은 그룹입니다. (기존 ③번에서 이동)</p>
+  <div class="member-card">
+    <div class="member-top">
+      <span class="member-name">정동만</span>
+      <span class="chip chair">교통소위원장</span>
+      <span class="chip ppp">국민의힘</span>
+      <span class="chip meta">부산 기장군</span>
+      <span class="chip meta">재선</span>
+      <span class="stance-tag support">PM 전용면허·산업 인프라 요구</span>
+    </div>
+    <p class="stance-text">2020~2024년 4개 위원회에 걸쳐 이 사안을 가장 폭넓게 다룬 의원입니다. 2020년 국토위 국정감사(부산 현장)에서 해운대·광안리·송도 관광지에 퍼스널모빌리티 전용도로·인프라 구축을 직접 제안해 국무조정실장의 "적극 공감" 답변을 이끌어냈고, 2024년 행안위 국정감사에서는 PM 전용면허 신설을 요구하며 무면허 사고의 80%가 20세 미만이라는 통계, 경기남부청 음주사고가 전국 10건 중 4건(253건 중 98건)을 차지한다는 수치, 서울시 견인업체가 정상 주차된 PM을 부정 이동시켜 3년간 약 80억원을 챙긴 CCTV 증거를 각각 제시했습니다.</p>
+    <details class="quotes">
+      <summary>발언 원문 7건 · 2020~2026년 · 4개 위원회 + 교통소위</summary>
+      <div class="quote-block">
+        <div class="quote-item"><span class="qdate">2020-10-12 · 국토위 국정감사</span><q>올해 도로교통법이랑 또 자전거 이용 활성화에 관한 법률이 개정돼서 12월 10일부터 개인형 이동수단 일명 전동킥보드라고 하는 것이 이제 자전거도로에서도 다니게 되고 그다음에 13세 이상 청소년도 면허 없이 탈 수 있게 돼 있는데 혹시 그것의 안전에 대해서는…</q></div>
+        <div class="quote-item"><span class="qdate">2020-10-13 · 국토위 국정감사(부산)</span><q>해운대·광안리·송도 지역 등 관광지역에 퍼스널 모빌리티를 도입해서 관광시설 간의 이동 대책을 준비해야 될 것 같습니다. 안전하고 자유롭게 퍼스널 모빌리티를 탈 수 있는 환경을 만들어서 교통 수요를 분산시켜야 됩니다.</q></div>
+        <div class="quote-item"><span class="qdate">2021-11-11 · 예산결산특별위원회</span><q>높은 인구밀도와 교통량 증가로 인한 극심한 교통체증과 주차난의 해소를 위해서 지금 퍼스널 모빌리티를 적극 활용하고 있습니다. (…) 세계적 추세에 맞춰서 국가 차원에서 관광환경 조성을 위해 인프라 투자를 해야 합니다.</q> — 국무조정실장 구윤철: "적극적으로 공감을 하고 있습니다."</div>
+        <div class="quote-item"><span class="qdate">2024-10-11 · 행안위 국정감사</span><q>연간 교통사고 중 무면허 사고가 절반을 차지하는 차종이 개인형 이동장치, PM 사고입니다. (…) 무면허 교통사고 중의 약 80%가 20세 미만 청소년이라는 것입니다. (…) PM 전용 면허 신설해서 청소년 보호해야 되는 것 아닙니까?</q></div>
+        <div class="quote-item"><span class="qdate">2024-10-14 · 행안위 국정감사</span><q>남부청 PM 음주운전 사고가 전국 10건 중 4건을 차지합니다. 총 253건 중 98건입니다. 이게 서울의 2배가 넘습니다. (…) 이것 단속 강화해야 되는 것 아닙니까?</q></div>
+        <div class="quote-item"><span class="qdate">2024-10-15 · 행안위 국정감사(서울시)</span><q>견인업체 관계자로 추정되는 인물, 정상 주차된 PM 주차의 위치를 임의 이동시킨 뒤에 견인하는 모습이 CCTV에 찍혔는데요. (…) 지난 3년간 견인 업체가 PM 견인해서 챙긴 총 견인비가 한 80억 정도 됩니다.</q></div>
+        <div class="quote-item"><span class="qdate">2026-11-11 · 국토위 교통법안심사소위(소위원장)</span><q>오늘 제20항부터 제24항까지의 교통기본법안과 또 제25항부터 개인형 이동수단에 관한 법률안을 심사할 예정입니다. <b>두 안건 모두 내용이 방대합니다. 위원님들께서 충분히 숙고하실 수 있도록 시간을 갖는 것으로 하고</b> 이것으로 오늘 회의를 마치고자 합니다.</q> — PM 제정법 14건이 의사일정 제25~38항에 올랐으나 <b>실질 심사 없이 다음 회의로 넘겼습니다</b>(12시 29분 산회). 출석 10인(강대식·강득구·부승찬·신성범·윤종군·윤종오·이용선·장종태·정동만·정일영), 청가 유상범. 정부측은 정의경 국토부 제2차관이 참석했습니다.</div>
+      </div>
+    </details>
+  </div>
+  <div class="member-card">
+    <div class="member-top">
+      <span class="member-name">강득구</span>
+      <span class="chip dem">더불어민주당</span>
+      <span class="chip meta">경기 안양시만안구</span>
+      <span class="chip meta">재선</span>
+      <span class="stance-tag inquiry">이용연령 하향 확인</span>
+    </div>
+    <p class="stance-text">2020년 교육위 국정감사에서 이용연령이 만 16세에서 13세로 낮아지는 시행(12월 10일)을 앞두고 교육부가 대응책을 마련했는지 확인했습니다.</p>
+    <details class="quotes"><summary>발언 원문 1건 · 출처: 교육위원회 국정감사</summary><div class="quote-block">
+      <div class="quote-item"><q>장관님, 부탁이 하나 있습니다. <b>전동킥보드가 12월 10일부터 법이 개정돼 가지고 만 16세에서 만 13세 이상이 운행할 수 있게 됩니다.</b> 아시지요?</q></div>
+    </div></details>
+  </div>
+  <div class="member-card">
+    <div class="member-top">
+      <span class="member-name">윤종군</span>
+      <span class="chip dem">더불어민주당</span>
+      <span class="chip meta">경기 안성시</span>
+      <span class="chip meta">초선</span>
+      <span class="stance-tag caution">업계 주장에 반박</span>
+    </div>
+    <p class="stance-text">업계 관계자가 "규제 중심 법안이 시행되면 업계가 고사하고 PM 자체가 사라질 수밖에 없다"고 발언한 데 대해, 그동안 업계가 안전을 위해 실제로 어떤 노력을 해왔는지 반문하며 소비자 보호를 우선해야 한다고 반박했습니다.</p>
+    <details class="quotes">
+      <summary>발언 원문 2건</summary>
+      <div class="quote-block">
+        <div class="quote-item"><span class="qdate">2025-12-15 · 국토위 교통소위 공청회</span><q>"규제 중심의 법안이 시행되면 업계 자체가 고사하고 일자리가 사라지고 PM 자체가 사라질 수밖에 없다" 이렇게 얘기하셨는데 업계 입장에서 발생할 우려를 얘기할 수는 있겠지만 사고를 예방하고 방지하기 위해서 업계가 그동안 해 온 노력이 뭔지 이것 좀 얘기를 해 주시면 좋을 것 같고요.</q></div>
+        <div class="quote-item"><span class="qdate">2025-12-15</span><q>그러면 예산 말고 업계가 다른 어떤 대책을 가지고 있는지, 다른 대안이 뭔지 이 두 가지 좀 여쭤보겠습니다.</q></div>
+      </div>
+    </details>
+  </div>
+  <div class="member-card">
+    <div class="member-top">
+      <span class="member-name">유상범</span>
+      <span class="chip ppp">국민의힘</span>
+      <span class="chip meta">강원 홍천횡성영월평창</span>
+      <span class="chip meta">재선</span>
+      <span class="stance-tag caution">안전 우려 · 통계기반 검토 요구</span>
+    </div>
+    <p class="stance-text">청소년 이용 집중과 사망사고 빈발, 보호장구 미착용 문제를 지적하며 법무부·경찰청에 사고 통계·운전자 연령 분석과 필요시 공청회까지 포함한 입법적 검토를 주문했습니다. 자녀를 둔 학부모들이 느끼는 불안감을 근거로 들었습니다.</p>
+    <details class="quotes"><summary>발언 원문 2건 · 출처: 법제사법위원회 법안심사소위</summary><div class="quote-block">
+      <div class="quote-item"><span class="qdate">2022-11-28</span><q>전동킥보드도 사실은 지금 굉장히 젊은 학생들 중심으로 움직이면서 안전에 위협이 많이 되고 있는 부분도 있고 <b>본인들도 그로 인해서 사실은 사망 사고가 다수 빈발하고 있거든요</b>, 실제로.</q></div>
+      <div class="quote-item"><span class="qdate">2022-11-28</span><q>이 부분은 법무부가 경찰청이랑 한번 해서 <b>실제 그로 인한 사고의 빈발 건수 그다음에 운전자의 나이 이런 걸 종합적으로 분석해서 필요하면 공청회를 여는 정도까지 생각을 해 봐야 될 것 같아요.</b> 특히 아이들을 가지고 있는 부모들이 전동킥보드에 대해서 느끼는 위험성이 굉장히 높아요. 그리고 학생들이 아예 헬멧이나 이런 보호 장비 없이 대부분 운행을 하면서 여러 가지 사고도 많고, 어느 정도는 이제 우리가 그 부분에 대한 <b>입법적 검토를 해야 될 것 같다</b>는 생각이 들거든요. 그래서 그것은 준비를 해 주시라는 당부를 드리겠습니다.</q></div>
+    </div></details>
+  </div>
+  <div class="member-card">
+    <div class="member-top">
+      <span class="member-name">황운하</span>
+      <span class="chip meta" style="background:#efeaf7;color:#6b5b9a;">조국혁신당</span>
+      <span class="chip meta">비례</span>
+      <span class="chip meta">재선</span>
+      <span class="chip meta">발의자</span>
+      <span class="stance-tag caution">무면허 위험성 실증 · 단속 강화 요구</span>
+    </div>
+    <p class="stance-text">본인이 직접 PM 대여 앱으로 무면허 인증을 시도해 "인증체계 건너뛰기가 쉽다"는 걸 실증했고, 무면허 사고로 작년 사망자만 23명이라는 통계를 근거로 강도 높은 대책을 요구했습니다. 발의자이면서도 가장 실증적·규제강화 지향적인 태도를 보였습니다.</p>
+    <details class="quotes">
+      <summary>발언 원문 1건 · 출처: 국정감사</summary>
+      <div class="quote-block">
+        <div class="quote-item"><span class="qdate">2025-10-29 · 국토교통위 국정감사</span><q>퍼스널 모빌리티(Personal Mobility), 킥보드가 대표적인 것인데요. 킥보드 무면허 사고가 계속 늘어나고 작년에 사망자가 23명이나 이릅니다. (…) 제가 한번 PM 킥보드를 빌려 봤어요. 빌리러 가서 보니까 인증체계 건너뛰기가 쉽더라고요. 즉 아무나 무면허 운전하기가 쉽다, 10대 청소년들이 얼마든지 무면허할 수 있겠더라 이걸 제가 확인을 했습니다.</q></div>
+      </div>
+    </details>
+  </div>
+  <div class="member-card">
+    <div class="member-top">
+      <span class="member-name">정일영</span>
+      <span class="chip dem">더불어민주당</span>
+      <span class="chip meta">인천 연수구을</span>
+      <span class="chip meta">재선</span>
+      <span class="chip meta">발의자</span>
+      <span class="stance-tag caution">금지구역·단속 강화형 관리법 발의</span>
+    </div>
+    <p class="stance-text">"개인형 이동수단의 안전 및 관리에 관한 법률안"(2213974) 대표발의자로, 지자체의 킥보드 금지구역 지정 권한 신설과 무면허·미성년자 운전 단속 강화를 골자로 발의했습니다. 인천 송도 보행자 중상 사고를 발의 계기로 언급했고, 복기왕 소위원장과 PM 기본법 토론회를 공동 주최하는 등 대외활동도 병행했습니다(언론 보도 기준, 회의록 미확인).</p>
+  </div>
+  <div class="member-card">
+    <div class="member-top">
+      <span class="member-name">장종태</span>
+      <span class="chip dem">더불어민주당</span>
+      <span class="chip meta">대전 서구갑</span>
+      <span class="chip meta">초선</span>
+      <span class="chip meta">공동발의</span>
+      <span class="stance-tag caution">관리형 법안 공동발의</span>
+    </div>
+    <p class="stance-text">복기왕·권영진 의원안(2213026)의 공동발의자 20인 중 한 명입니다. 본인의 PM 관련 발언은 확인되지 않았습니다.</p>
   </div>
 </section>
 
@@ -504,11 +672,15 @@ table.dg-table td.dg-kind{white-space:nowrap;}
   <div class="cat-head">
     <span class="cat-num">02</span>
     <h2 class="cat-title">현재 국토위 + 교통소위 소속 · PM 스탠스 없음</h2>
-    <span class="cat-desc">교통소위 명단 대기</span>
+    <span class="cat-desc">5명 · 회의록 범위 내 발언 미확인</span>
   </div>
-  <div class="pending-box">
-    소위 명단이 확보되면 <b>④번(국토위·스탠스 X)</b> 중 교통소위 소속인 사람이 자동으로 여기로 이동합니다.
-    <div><button class="update-btn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>교통소위 명단 업데이트</button></div>
+  <p class="note-inline">교통법안심사소위 위원이지만 조사 범위 회의록에서 PM 관련 발언이 확인되지 않은 5명입니다. 스탠스가 안 잡혔을 뿐 <b>소위 표결권은 동일</b>하므로 우선순위는 낮지 않습니다. (기존 ④번에서 이동)</p>
+  <div class="compact-grid">
+    <div class="compact-card"><span class="cname">강대식</span><span class="cmeta">국민의힘 · 대구 동구군위군을 · 재선</span></div>
+    <div class="compact-card"><span class="cname">부승찬</span><span class="cmeta">더불어민주당 · 경기 용인시병 · 초선</span></div>
+    <div class="compact-card"><span class="cname">신성범</span><span class="cmeta">국민의힘 · 경남 산청함양거창합천 · 3선</span></div>
+    <div class="compact-card"><span class="cname">이용선</span><span class="cmeta">더불어민주당 · 서울 양천구을 · 재선</span></div>
+    <div class="compact-card"><span class="cname">장경태</span><span class="cmeta">무소속 · 서울 동대문구을 · 재선</span><span class="cmeta" style="display:block;font-size:11px;">2026-03 더불어민주당 탈당 (당 윤리심판원 제명 처분)</span></div>
   </div>
 </section>
 
@@ -517,31 +689,10 @@ table.dg-table td.dg-kind{white-space:nowrap;}
   <div class="cat-head">
     <span class="cat-num">03</span>
     <h2 class="cat-title">현재 국토위 소속 · PM 스탠스 있음</h2>
-    <span class="cat-desc">18명</span>
+    <span class="cat-desc">11명 · 교통소위 아님</span>
   </div>
-  <p class="note-inline">발언 기록뿐 아니라 <b>법안 발의(대표+공동)</b>도 스탠스로 집계했습니다 — 발의 자체가 찬성/입법추진 의사표시이기 때문입니다. 공동발의자 명단까지 확인해 김미애·김남근·장종태·염태영·안태준·엄태영 6명을 새로 찾았습니다 (원래 ④번에 있었습니다).</p>
+  <p class="note-inline">발언 기록뿐 아니라 <b>법안 발의(대표+공동)</b>도 스탠스로 집계했습니다 — 발의 자체가 찬성/입법추진 의사표시이기 때문입니다. 공동발의자 명단까지 확인해 김미애·김남근·장종태·염태영·안태준·엄태영 6명을 새로 찾았습니다 (원래 ④번에 있었습니다). 2026-08 소위 구성 확정에 따라 이 중 교통소위 소속 7명(정동만·강득구·윤종군·유상범·황운하·정일영·장종태)은 <b>①번으로 이동</b>했습니다.</p>
 
-  <div class="member-card">
-    <div class="member-top">
-      <span class="member-name">정동만</span>
-      <span class="chip ppp">국민의힘</span>
-      <span class="chip meta">부산 기장군</span>
-      <span class="chip meta">재선</span>
-      <span class="stance-tag support">PM 전용면허·산업 인프라 요구</span>
-    </div>
-    <p class="stance-text">2020~2024년 4개 위원회에 걸쳐 이 사안을 가장 폭넓게 다룬 의원입니다. 2020년 국토위 국정감사(부산 현장)에서 해운대·광안리·송도 관광지에 퍼스널모빌리티 전용도로·인프라 구축을 직접 제안해 국무조정실장의 "적극 공감" 답변을 이끌어냈고, 2024년 행안위 국정감사에서는 PM 전용면허 신설을 요구하며 무면허 사고의 80%가 20세 미만이라는 통계, 경기남부청 음주사고가 전국 10건 중 4건(253건 중 98건)을 차지한다는 수치, 서울시 견인업체가 정상 주차된 PM을 부정 이동시켜 3년간 약 80억원을 챙긴 CCTV 증거를 각각 제시했습니다.</p>
-    <details class="quotes">
-      <summary>발언 원문 6건 · 2020~2024년 · 4개 위원회</summary>
-      <div class="quote-block">
-        <div class="quote-item"><span class="qdate">2020-10-12 · 국토위 국정감사</span><q>올해 도로교통법이랑 또 자전거 이용 활성화에 관한 법률이 개정돼서 12월 10일부터 개인형 이동수단 일명 전동킥보드라고 하는 것이 이제 자전거도로에서도 다니게 되고 그다음에 13세 이상 청소년도 면허 없이 탈 수 있게 돼 있는데 혹시 그것의 안전에 대해서는…</q></div>
-        <div class="quote-item"><span class="qdate">2020-10-13 · 국토위 국정감사(부산)</span><q>해운대·광안리·송도 지역 등 관광지역에 퍼스널 모빌리티를 도입해서 관광시설 간의 이동 대책을 준비해야 될 것 같습니다. 안전하고 자유롭게 퍼스널 모빌리티를 탈 수 있는 환경을 만들어서 교통 수요를 분산시켜야 됩니다.</q></div>
-        <div class="quote-item"><span class="qdate">2021-11-11 · 예산결산특별위원회</span><q>높은 인구밀도와 교통량 증가로 인한 극심한 교통체증과 주차난의 해소를 위해서 지금 퍼스널 모빌리티를 적극 활용하고 있습니다. (…) 세계적 추세에 맞춰서 국가 차원에서 관광환경 조성을 위해 인프라 투자를 해야 합니다.</q> — 국무조정실장 구윤철: "적극적으로 공감을 하고 있습니다."</div>
-        <div class="quote-item"><span class="qdate">2024-10-11 · 행안위 국정감사</span><q>연간 교통사고 중 무면허 사고가 절반을 차지하는 차종이 개인형 이동장치, PM 사고입니다. (…) 무면허 교통사고 중의 약 80%가 20세 미만 청소년이라는 것입니다. (…) PM 전용 면허 신설해서 청소년 보호해야 되는 것 아닙니까?</q></div>
-        <div class="quote-item"><span class="qdate">2024-10-14 · 행안위 국정감사</span><q>남부청 PM 음주운전 사고가 전국 10건 중 4건을 차지합니다. 총 253건 중 98건입니다. 이게 서울의 2배가 넘습니다. (…) 이것 단속 강화해야 되는 것 아닙니까?</q></div>
-        <div class="quote-item"><span class="qdate">2024-10-15 · 행안위 국정감사(서울시)</span><q>견인업체 관계자로 추정되는 인물, 정상 주차된 PM 주차의 위치를 임의 이동시킨 뒤에 견인하는 모습이 CCTV에 찍혔는데요. (…) 지난 3년간 견인 업체가 PM 견인해서 챙긴 총 견인비가 한 80억 정도 됩니다.</q></div>
-      </div>
-    </details>
-  </div>
 
   <div class="member-card">
     <div class="member-top">
@@ -589,19 +740,6 @@ table.dg-table td.dg-kind{white-space:nowrap;}
     </details>
   </div>
 
-  <div class="member-card">
-    <div class="member-top">
-      <span class="member-name">강득구</span>
-      <span class="chip dem">더불어민주당</span>
-      <span class="chip meta">경기 안양시만안구</span>
-      <span class="chip meta">재선</span>
-      <span class="stance-tag inquiry">이용연령 하향 확인</span>
-    </div>
-    <p class="stance-text">2020년 교육위 국정감사에서 이용연령이 만 16세에서 13세로 낮아지는 시행(12월 10일)을 앞두고 교육부가 대응책을 마련했는지 확인했습니다.</p>
-    <details class="quotes"><summary>발언 원문 1건 · 출처: 교육위원회 국정감사</summary><div class="quote-block">
-      <div class="quote-item"><q>장관님, 부탁이 하나 있습니다. <b>전동킥보드가 12월 10일부터 법이 개정돼 가지고 만 16세에서 만 13세 이상이 운행할 수 있게 됩니다.</b> 아시지요?</q></div>
-    </div></details>
-  </div>
 
   <div class="member-card">
     <div class="member-top">
@@ -612,13 +750,14 @@ table.dg-table td.dg-kind{white-space:nowrap;}
       <span class="chip meta">발의자</span>
       <span class="stance-tag caution">관리·등록 체계 설계 주도</span>
     </div>
-    <p class="stance-text">"개인형 이동수단의 안전 및 관리에 관한 법률안"(권영진 의원과 공동, 2213026) 대표발의자이자 교통법안심사소위원장입니다. 법안명부터 "관리"에 방점을 뒀고, 이 법안이 실제로 최종 위원회 대안(DD20688)의 뼈대가 됐습니다. 2025-12-04~2026-04-29 사이 12건 병합 심사를 직접 진행하며 정부·업계 조율을 주도했고, 2025-11-26 회의에서는 정부 조율이 덜 됐다는 이유로 12건 전체 심사를 한 차례 연기시키기도 했습니다.</p>
+    <p class="stance-text">"개인형 이동수단의 안전 및 관리에 관한 법률안"(권영진 의원과 공동, 2213026) 대표발의자이자, 2025~26년 PM 12건 병합 심사 당시의 <b>교통법안심사소위원장</b>입니다. 2026-08 소위 구성에서는 국토법안심사소위원장을 맡아 교통소위에서는 빠졌습니다(그래서 ①번이 아닌 ③번). 법안명부터 "관리"에 방점을 뒀고, 이 법안이 실제로 최종 위원회 대안(DD20688)의 뼈대가 됐습니다. 2025-12-04~2026-04-29 사이 12건 병합 심사를 직접 진행하며 정부·업계 조율을 주도했고, 2025-11-26 회의에서는 정부 조율이 덜 됐다는 이유로 12건 전체 심사를 한 차례 연기시키기도 했습니다.</p>
     <details class="quotes">
-      <summary>발언 원문 3건</summary>
+      <summary>발언 원문 3건 + 정리 1건</summary>
       <div class="quote-block">
         <div class="quote-item"><span class="qdate">2025-11-26 · 교통소위원장</span><q>의사일정 제4항부터 심사할 차례입니다. 개인형 이동수단의 안전 및 관리에 관한 법률안, 이 부분에 대해서는 아직 정부와 그리고 여러 가지 의견들에 대해서 조율이 좀 덜 됐다라는 말씀을 들었습니다. (…) 다음 회차에서 우리가 심사하는 것으로 하고 다음 안건으로 넘어가면 어떻겠습니까?</q> — 정부 조율 미비를 이유로 12건 전체를 다음 회차로 연기. (참고: 이 날짜는 Open API의 안건명 검색에는 걸리지 않아 별도로 찾아냈습니다 — 안건 목록에는 있지만 API 응답에서 누락되는 사례가 있는 것으로 보입니다.)</div>
         <div class="quote-item"><span class="qdate">2025-12-04 · 교통소위원장</span><q>이게 작은 부분까지 하면 굉장히 가짓수가 많고… 실제 우리가 검토해야 되는 부분을 보면 대여용 PM을 중심으로 해서 아까 차관께서 말씀하신 것처럼 속도 하향을 20㎞/h로 하는 것에 대해 동의를 하는지 이 부분에 대한 확인과 그다음에 운전자격 확인, 면허가 필요하냐 아니냐, 사실 이 부분이 가장 큰 쟁점이 될 것 같습니다.</q></div>
         <div class="quote-item"><span class="qdate">2025-12-15 · 교통소위원장</span><q>의사일정 제1항 개인형 이동수단의 안전 및 이용 활성화에 관한 법률안 공청회를 상정합니다. (…) 총 12건의 법률안을 심사함에 있어 관계 업계 및 전문가, 수요자 등으로부터 의견을 청취하기 위해 개최되었습니다.</q></div>
+        <div class="quote-item"><span class="qdate">2026-10 · 국토위 국정감사 (날짜 미확인) · <span class="ind">미확인</span></span><q>PM 관련 법안은 지난 상반기에도 여러 차례 논의된 바 있습니다. <b>하반기에는 교통 관련 법안을 심사하면서 PM 법안도 최우선순위로 처리해야 하지 않을까</b> 생각합니다.</q> — 간사 자격 발언. 교통소위를 떠나 국토법안심사소위원장으로 옮긴 뒤에도 PM 법안 처리 순위를 직접 거론했다는 점에서, 하반기 심사 일정의 가장 유력한 신호입니다. 사용자 제공 정리이며 회의록 미공개입니다.</div>
       </div>
     </details>
   </div>
@@ -642,23 +781,6 @@ table.dg-table td.dg-kind{white-space:nowrap;}
     </details>
   </div>
 
-  <div class="member-card">
-    <div class="member-top">
-      <span class="member-name">윤종군</span>
-      <span class="chip dem">더불어민주당</span>
-      <span class="chip meta">경기 안성시</span>
-      <span class="chip meta">초선</span>
-      <span class="stance-tag caution">업계 주장에 반박</span>
-    </div>
-    <p class="stance-text">업계 관계자가 "규제 중심 법안이 시행되면 업계가 고사하고 PM 자체가 사라질 수밖에 없다"고 발언한 데 대해, 그동안 업계가 안전을 위해 실제로 어떤 노력을 해왔는지 반문하며 소비자 보호를 우선해야 한다고 반박했습니다.</p>
-    <details class="quotes">
-      <summary>발언 원문 2건</summary>
-      <div class="quote-block">
-        <div class="quote-item"><span class="qdate">2025-12-15 · 국토위 교통소위 공청회</span><q>"규제 중심의 법안이 시행되면 업계 자체가 고사하고 일자리가 사라지고 PM 자체가 사라질 수밖에 없다" 이렇게 얘기하셨는데 업계 입장에서 발생할 우려를 얘기할 수는 있겠지만 사고를 예방하고 방지하기 위해서 업계가 그동안 해 온 노력이 뭔지 이것 좀 얘기를 해 주시면 좋을 것 같고요.</q></div>
-        <div class="quote-item"><span class="qdate">2025-12-15</span><q>그러면 예산 말고 업계가 다른 어떤 대책을 가지고 있는지, 다른 대안이 뭔지 이 두 가지 좀 여쭤보겠습니다.</q></div>
-      </div>
-    </details>
-  </div>
 
   <div class="member-card">
     <div class="member-top">
@@ -678,20 +800,6 @@ table.dg-table td.dg-kind{white-space:nowrap;}
     </details>
   </div>
 
-  <div class="member-card">
-    <div class="member-top">
-      <span class="member-name">유상범</span>
-      <span class="chip ppp">국민의힘</span>
-      <span class="chip meta">강원 홍천횡성영월평창</span>
-      <span class="chip meta">재선</span>
-      <span class="stance-tag caution">안전 우려 · 통계기반 검토 요구</span>
-    </div>
-    <p class="stance-text">청소년 이용 집중과 사망사고 빈발, 보호장구 미착용 문제를 지적하며 법무부·경찰청에 사고 통계·운전자 연령 분석과 필요시 공청회까지 포함한 입법적 검토를 주문했습니다. 자녀를 둔 학부모들이 느끼는 불안감을 근거로 들었습니다.</p>
-    <details class="quotes"><summary>발언 원문 2건 · 출처: 법제사법위원회 법안심사소위</summary><div class="quote-block">
-      <div class="quote-item"><span class="qdate">2022-11-28</span><q>전동킥보드도 사실은 지금 굉장히 젊은 학생들 중심으로 움직이면서 안전에 위협이 많이 되고 있는 부분도 있고 <b>본인들도 그로 인해서 사실은 사망 사고가 다수 빈발하고 있거든요</b>, 실제로.</q></div>
-      <div class="quote-item"><span class="qdate">2022-11-28</span><q>이 부분은 법무부가 경찰청이랑 한번 해서 <b>실제 그로 인한 사고의 빈발 건수 그다음에 운전자의 나이 이런 걸 종합적으로 분석해서 필요하면 공청회를 여는 정도까지 생각을 해 봐야 될 것 같아요.</b> 특히 아이들을 가지고 있는 부모들이 전동킥보드에 대해서 느끼는 위험성이 굉장히 높아요. 그리고 학생들이 아예 헬멧이나 이런 보호 장비 없이 대부분 운행을 하면서 여러 가지 사고도 많고, 어느 정도는 이제 우리가 그 부분에 대한 <b>입법적 검토를 해야 될 것 같다</b>는 생각이 들거든요. 그래서 그것은 준비를 해 주시라는 당부를 드리겠습니다.</q></div>
-    </div></details>
-  </div>
 
   <div class="member-card">
     <div class="member-top">
@@ -708,35 +816,7 @@ table.dg-table td.dg-kind{white-space:nowrap;}
     </div></details>
   </div>
 
-  <div class="member-card">
-    <div class="member-top">
-      <span class="member-name">황운하</span>
-      <span class="chip meta" style="background:#efeaf7;color:#6b5b9a;">조국혁신당</span>
-      <span class="chip meta">비례</span>
-      <span class="chip meta">재선</span>
-      <span class="chip meta">발의자</span>
-      <span class="stance-tag caution">무면허 위험성 실증 · 단속 강화 요구</span>
-    </div>
-    <p class="stance-text">본인이 직접 PM 대여 앱으로 무면허 인증을 시도해 "인증체계 건너뛰기가 쉽다"는 걸 실증했고, 무면허 사고로 작년 사망자만 23명이라는 통계를 근거로 강도 높은 대책을 요구했습니다. 발의자이면서도 가장 실증적·규제강화 지향적인 태도를 보였습니다.</p>
-    <details class="quotes">
-      <summary>발언 원문 1건 · 출처: 국정감사</summary>
-      <div class="quote-block">
-        <div class="quote-item"><span class="qdate">2025-10-29 · 국토교통위 국정감사</span><q>퍼스널 모빌리티(Personal Mobility), 킥보드가 대표적인 것인데요. 킥보드 무면허 사고가 계속 늘어나고 작년에 사망자가 23명이나 이릅니다. (…) 제가 한번 PM 킥보드를 빌려 봤어요. 빌리러 가서 보니까 인증체계 건너뛰기가 쉽더라고요. 즉 아무나 무면허 운전하기가 쉽다, 10대 청소년들이 얼마든지 무면허할 수 있겠더라 이걸 제가 확인을 했습니다.</q></div>
-      </div>
-    </details>
-  </div>
 
-  <div class="member-card">
-    <div class="member-top">
-      <span class="member-name">정일영</span>
-      <span class="chip dem">더불어민주당</span>
-      <span class="chip meta">인천 연수구을</span>
-      <span class="chip meta">재선</span>
-      <span class="chip meta">발의자</span>
-      <span class="stance-tag caution">금지구역·단속 강화형 관리법 발의</span>
-    </div>
-    <p class="stance-text">"개인형 이동수단의 안전 및 관리에 관한 법률안"(2213974) 대표발의자로, 지자체의 킥보드 금지구역 지정 권한 신설과 무면허·미성년자 운전 단속 강화를 골자로 발의했습니다. 인천 송도 보행자 중상 사고를 발의 계기로 언급했고, 복기왕 소위원장과 PM 기본법 토론회를 공동 주최하는 등 대외활동도 병행했습니다(언론 보도 기준, 회의록 미확인).</p>
-  </div>
 
   <div class="member-card">
     <div class="member-top">
@@ -745,9 +825,17 @@ table.dg-table td.dg-kind{white-space:nowrap;}
       <span class="chip meta">부산 해운대구을</span>
       <span class="chip meta">재선</span>
       <span class="chip meta">공동발의</span>
-      <span class="stance-tag support">활성화형 법안 공동발의</span>
+      <span class="stance-tag mixed">활성화형 공동발의 · 사업자 비용분담 요구</span>
     </div>
-    <p class="stance-text">김은혜 의원안(2212495, "안전 및 이용 활성화")의 공동발의자 16인 중 한 명입니다. 본인의 PM 관련 발언은 확인되지 않았습니다.</p>
+    <p class="stance-text">김은혜 의원안(2212495, "안전 및 이용 활성화")의 공동발의자 16인 중 한 명입니다. 2026년 국토위 국정감사에서 <b>지바이크 윤종수 대표를 참고인으로 불러 주차 관리 책임을 직접 추궁</b>했습니다. 핵심은 규제 수준이 아니라 <b>비용 부담 주체</b>입니다 — 서울시가 전국 최초로 견인 제도를 도입하고 주차구역·신고 시스템에 지자체 예산을 투입하는 현 구조를 수익자 부담 원칙에 어긋난다고 보고, 사업자의 비용 분담을 약속받으려 했습니다. 업계 1위 지바이크의 현장 인력·보험·민원 대응 체계는 긍정 평가한 반면, <b>증인 소환에 두 차례 불응한 더스윙 대표</b>를 공개 지적했습니다. 제정을 늦추자는 쪽이 아니라 <b>제정 전이라도 시행 가능한 부분은 앞당기라</b>는 입장입니다.<br><span class="ind">미확인</span> 사용자 제공 발언 정리입니다. 해당 국정감사 회의록이 아직 Open API에 공개되지 않아 날짜·발언 원문·참고인 답변을 확인하지 못했습니다. 공개되면 회의록 키워드 스캔이 자동으로 잡으므로 그때 원문으로 교체해야 합니다.</p>
+    <details class="quotes">
+      <summary>발언 정리 3건 · 2026 국정감사 · 회의록 미공개</summary>
+      <div class="quote-block">
+        <div class="quote-item"><span class="qdate">2026-10 · 국토위 국정감사 (날짜 미확인)</span><q>전동킥보드의 무분별한 주차로 시민들의 불편과 사고 위험이 커지고 있습니다. <b>서울시민의 79.2%가 개인형 이동장치(PM)로 인해 불편을 경험했다는 조사 결과</b>도 있습니다. (…) 아직 관련 법률이 마련되지 않은 상황에서는 <b>사업자가 자발적으로 관리하지 않으면 안 되는 상황</b>입니다. 서울시는 전국 최초로 전동킥보드 견인 제도를 도입했고, 주차 구역 운영과 신고 시스템 구축에도 지자체 예산을 투입하고 있습니다. 그러나 이러한 제도를 시행하지 않는 다른 시도에서는 여전히 시민들이 불편과 사고 위험에 노출되어 있습니다.</q> — 참고인 윤종수 지바이크 대표의 답변은 확인하지 못했습니다.</div>
+        <div class="quote-item"><span class="qdate">2026-10 · 국토위 국정감사 (날짜 미확인)</span><q>지바이크는 업계 1위 업체로, 비교적 관리를 잘하고 있는 편입니다. 사실 오늘 증인으로 질의하려던 업체는 <b>더스윙 대표였는데, 이분은 두 차례나 증인 소환에 불응</b>했습니다. (…) 참고인 회사는 현장 관리 인력을 확보하고 보험을 도입했으며, 민원 대응 체계도 잘 갖추고 있습니다. 이 부분은 칭찬할 만합니다. 다만, <b>수익자 부담 원칙에 따라 지자체가 주차 관리 비용을 전부 부담하는 구조는 개선할 필요가 있습니다.</b> 사업자도 비용을 분담하고, 주차 관리 강화를 위한 실질적인 노력을 해야 합니다. 이에 대해 약속하시겠습니까?</q></div>
+        <div class="quote-item"><span class="qdate">2026-10 · 국토위 국정감사 (날짜 미확인)</span><q>PM법 제정되고 <b>제정 전이라도 행안부, 지자체, 법계와 협의해서 시행 가능한 부분은 빠르게 시행</b>해 주세요.</q> — 홍지선 국토교통부 장관: "PM과 관련해서 주차나 관리 문제에 대해서는 <b>현행법 체계에서도 충분히 관리하고 있다</b>는 말씀을 드리겠습니다."</div>
+      </div>
+    </details>
   </div>
 
   <div class="member-card">
@@ -791,17 +879,6 @@ table.dg-table td.dg-kind{white-space:nowrap;}
     </div></details>
   </div>
 
-  <div class="member-card">
-    <div class="member-top">
-      <span class="member-name">장종태</span>
-      <span class="chip dem">더불어민주당</span>
-      <span class="chip meta">대전 서구갑</span>
-      <span class="chip meta">초선</span>
-      <span class="chip meta">공동발의</span>
-      <span class="stance-tag caution">관리형 법안 공동발의</span>
-    </div>
-    <p class="stance-text">복기왕·권영진 의원안(2213026)의 공동발의자 20인 중 한 명입니다. 본인의 PM 관련 발언은 확인되지 않았습니다.</p>
-  </div>
 
 </section>
 
@@ -810,18 +887,13 @@ table.dg-table td.dg-kind{white-space:nowrap;}
   <div class="cat-head">
     <span class="cat-num">04</span>
     <h2 class="cat-title">현재 국토위 소속 · PM 스탠스 없음</h2>
-    <span class="cat-desc">12명 · 회의록 범위 내 발언 미확인</span>
+    <span class="cat-desc">7명 · 교통소위 아님 · 회의록 범위 내 발언 미확인</span>
   </div>
-  <p class="note-inline">아래 27명은 국회의원 통합 API 기준 현재 국토교통위원회 소속이지만, 지금까지 조사한 회의록 범위(21~22대 개인형 이동수단 관련 안건 상정 회의) 안에서 PM 관련 발언이 확인되지 않았습니다. 아직 국토위에 배치되기 전 시점이거나, 해당 회의에 불참했을 수 있습니다.</p>
+  <p class="note-inline">아래 7명은 국회의원 통합 API 기준 현재 국토교통위원회 소속이지만, 지금까지 조사한 회의록 범위(21~22대 개인형 이동수단 관련 안건 상정 회의) 안에서 PM 관련 발언이 확인되지 않았습니다. 아직 국토위에 배치되기 전 시점이거나, 해당 회의에 불참했을 수 있습니다. 2026-08 소위 구성 확정에 따라 교통소위 소속 5명(강대식·부승찬·신성범·이용선·장경태)은 <b>②번으로 이동</b>했습니다.</p>
   <div class="compact-grid">
-    <div class="compact-card"><span class="cname">강대식</span><span class="cmeta">국민의힘 · 대구 동구군위군을 · 재선</span></div>
     <div class="compact-card"><span class="cname">모경종</span><span class="cmeta">더불어민주당 · 인천 서구병 · 초선</span></div>
     <div class="compact-card"><span class="cname">문정복</span><span class="cmeta">더불어민주당 · 경기 시흥시갑 · 재선</span></div>
-    <div class="compact-card"><span class="cname">부승찬</span><span class="cmeta">더불어민주당 · 경기 용인시병 · 초선</span></div>
-    <div class="compact-card"><span class="cname">신성범</span><span class="cmeta">국민의힘 · 경남 산청함양거창합천 · 3선</span></div>
     <div class="compact-card"><span class="cname">유의동</span><span class="cmeta">국민의힘 · 경기 평택시을 · 4선</span></div>
-    <div class="compact-card"><span class="cname">이용선</span><span class="cmeta">더불어민주당 · 서울 양천구을 · 재선</span></div>
-    <div class="compact-card"><span class="cname">장경태</span><span class="cmeta">더불어민주당 · 서울 동대문구을 · 재선</span></div>
     <div class="compact-card"><span class="cname">정희용</span><span class="cmeta">국민의힘 · 경북 고령성주칠곡 · 재선</span></div>
     <div class="compact-card"><span class="cname">조인철</span><span class="cmeta">더불어민주당 · 광주 서구갑 · 초선</span></div>
     <div class="compact-card"><span class="cname">허영</span><span class="cmeta">더불어민주당 · 강원 춘천철원화천양구갑 · 재선</span></div>
@@ -1433,7 +1505,7 @@ table.dg-table td.dg-kind{white-space:nowrap;}
       <span class="member-name">국토교통부 (기관)</span>
       <span class="stance-tag mixed">제정 추진 · 안전-활성화 균형</span>
     </div>
-    <p class="stance-text">6년간 정부 측 답변자는 여러 차례 교체됐지만(김현미 장관 → 어명소 정책관/차관 → 강희업 제2차관 → 홍지선 제2차관), "법 제정이 필요하다"는 기조는 한 번도 흔들리지 않았습니다. 시간이 갈수록 "면허=경찰청, 교육의무=국토부"라는 역할 분담 논리가 정교해졌고, 담당 과장(배성호)은 "입법취지를 감안해 안전과 이용활성화 두 가지에 포커스를 맞췄다"고 대안 조정 배경을 설명했습니다.</p>
+    <p class="stance-text">6년간 정부 측 답변자는 여러 차례 교체됐지만(김현미 장관 → 어명소 정책관/차관 → 강희업 제2차관 → 홍지선 제2차관), "법 제정이 필요하다"는 기조는 한 번도 흔들리지 않았습니다. 시간이 갈수록 "면허=경찰청, 교육의무=국토부"라는 역할 분담 논리가 정교해졌고, 담당 과장(배성호)은 "입법취지를 감안해 안전과 이용활성화 두 가지에 포커스를 맞췄다"고 대안 조정 배경을 설명했습니다.<br><b>2026년 하반기 인사가 이 카드에서 가장 중요합니다.</b> PM법 실무를 직접 다뤘던 <b>홍지선 제2차관이 장관으로 승진</b>했고(2026-08-30 지명 → 9월 임명), 빈 제2차관 자리는 <b>정의경 국토도시실장이 내부 승진</b>으로 채웠습니다(2026-10-01). PM 소관 라인이 위아래로 동시에 바뀐 것이고, 아래 2026-10 답변은 <b>실무를 가장 잘 아는 사람이 장관석에서 한 말</b>이라 그 전 차관급 답변과 무게가 다릅니다.</p>
     <div class="timeline">
       <div class="tl-item">
         <span class="tl-date">2020-11-19</span>
@@ -1464,6 +1536,16 @@ table.dg-table td.dg-kind{white-space:nowrap;}
         <span class="tl-date">2025-12-04</span>
         <div class="tl-role">배성호 국토교통부 모빌리티총괄과장</div>
         <p class="tl-text">실무 담당 과장으로서 국토부 대안(제명·조문) 자료를 소위에 직접 설명 — "입법취지를 감안해서 개인형 이동수단의 안전 및 이용 활성화, 두 가지에 포커스를 맞춰서" 대안을 조정했다고 보고.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-date">2026-10-01</span>
+        <div class="tl-role">정의경 국토교통부 제2차관 취임</div>
+        <p class="tl-text">홍지선 제2차관이 장관으로 옮기며 비게 된 자리를 국토도시실장에서 내부 승진으로 채웠습니다. 행정고시 41회, 교통·국토 분야를 두루 거친 관료입니다. <b>PM법 소관 차관이 바뀐 직후가 바로 국정감사였고, 아직 이 차관 명의의 PM 관련 발언은 확인되지 않았습니다</b> — 하반기 심사에서 정부 측 조문 협의 상대가 될 사람이라 접촉 우선순위가 높습니다.</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-date">2026-10 (날짜 미확인)</span>
+        <div class="tl-role">홍지선 국토교통부 장관 · 국토위 국정감사 <span class="ind">미확인</span></div>
+        <p class="tl-text">김미애 의원의 "제정 전이라도 시행 가능한 부분을 앞당기라"는 요구에 <q>"주차나 관리 문제에 대해서는 현행법 체계에서도 충분히 관리하고 있다"</q>고 답했습니다. 6년간 "법 제정이 필요하다"로 일관해 온 기조와 견주면 <b>제정 전 추가 조치의 필요성에는 선을 그은 답변</b>입니다. 특히 <b>홍지선 장관은 2026-04 당시 제2차관으로 이 법의 조문 협의를 직접 하던 사람</b>입니다. 사정을 모르는 신임 장관의 원론적 답변이 아니라 실무를 아는 사람의 판단이라는 뜻이고, 제정 전 행정조치를 기대하기 어렵다는 신호로 읽어야 합니다. 사용자 제공 정리이며 회의록 미공개 — 정확한 날짜는 확인하지 못했습니다.</p>
       </div>
     </div>
   </div>
@@ -1656,7 +1738,7 @@ table.dg-table td.dg-kind{white-space:nowrap;}
 <div id="view-bills" style="display:none;">
 
 <div class="scope-note" style="margin-bottom:20px;">
-  <b>기준일: 2026-07-31 · 총 47건</b> (PM 제정법률안 14 + 도로교통법·자전거법·자동차관리법 개정안 33). 검토보고서 원문은 자동 추출이 안 돼 제공하지 않으며, 카드의 <b>의안원문 보기</b>를 누르면 국회 의안정보시스템 원문 페이지로 이동합니다.
+  <b>기준일: 2026-11-17 · 총 49건</b> (PM 제정법률안 14 + 도로교통법·자전거법·자동차관리법 개정안 35). 검토보고서 원문은 자동 추출이 안 돼 제공하지 않으며, 카드의 <b>의안원문 보기</b>를 누르면 국회 의안정보시스템 원문 페이지로 이동합니다.
 </div>
 
 <h3 class="bill-section-h">PM 제정법률안 <span class="view-tab-count">14</span></h3>
@@ -1671,9 +1753,9 @@ table.dg-table td.dg-kind{white-space:nowrap;}
 <div id="view-decree" style="display:none;">
 
 <div class="scope-note" style="margin-bottom:20px;">
-  <b>기준일: 2026-08-10</b><br>
+  <b>기준일: 2026-11-17</b><br>
   지금 <b>실제로 효력이 있는 시행령 조문</b>을 먼저 두고, 아직 제정되지 않은 PM기본법 관련 내용은 참고자료로 아래에 붙였습니다.<br>
-  <b>PM기본법(국토위 대안 DD20688)은 통과되지 않았고, 소위도 통과하지 못했습니다.</b> 2025-12-17 국토위 전체회의에서 대안이 의결됐지만 → 2025-12-18 헌법재판소 결정 → 2026-01-08 <b>법사위 체계자구 심사에서 반려</b> → 국토위 교통법안심사소위 재심사(2026-04-21, 04-29) → <b>두 차례 모두 “계속심사”</b>로 넘어간 상태입니다(2026-08-10 현재 소위 처리일·처리결과 공란). 따라서 시행령도 존재하지 않습니다.
+  <b>PM기본법(국토위 대안 DD20688)은 통과되지 않았고, 소위도 통과하지 못했습니다.</b> 2025-12-17 국토위 전체회의에서 대안이 의결됐지만 → 2025-12-18 헌법재판소 결정 → 2026-01-08 <b>법사위 체계자구 심사에서 반려</b> → 국토위 교통법안심사소위 재심사(2026-04-21, 04-29) → <b>두 차례 모두 “계속심사”</b>로 넘어간 상태입니다. 2026-11-11 교통법안심사소위 제1차 의사일정에 PM 제정법 14건이 다시 올랐으나 회의록상 논의 없이 산회해, 여전히 상정만 된 상태입니다. 따라서 시행령도 존재하지 않습니다.
 </div>
 
 <h3 class="bill-section-h">1. 현행 시행령 조문 — 도로교통법 시행령 <span class="view-tab-count">8</span></h3>
@@ -1708,6 +1790,20 @@ table.dg-table td.dg-kind{white-space:nowrap;}
 <div class="bill-card-list" id="decree-rule"></div>
 
 </div><!-- /view-decree -->
+<div id="view-notices" style="display:none;">
+
+<div class="scope-note" style="margin-bottom:20px;">
+  <b>정부 입법예고</b> — 부처가 법률·시행령·시행규칙을 고치겠다고 예고하는 단계입니다.
+  국민참여입법센터 API로 진행중인 예고의 <b>본문(제안이유·주요내용)</b>까지 받아,
+  킥보드·개인형 이동장치·자전거·전기자전거 관련 표현이 나오면 여기에 쌓입니다.
+  제명 검색으로는 안 걸리는 건(예: 「도로교통법 시행규칙 일부개정령안」)을 잡으려고 본문을 봅니다.
+  국회에 발의된 의안은 <b>관련 법 현황</b> 탭에서 따로 봅니다.
+  <span id="notice-updated" style="display:block;margin-top:6px;"></span>
+</div>
+
+<div class="bill-card-list" id="notice-cards"></div>
+
+</div><!-- /view-notices -->
 
 <footer style="border-top:1px solid var(--line);padding-top:20px;margin-top:10px;color:var(--ink-dim);font-size:12px;">
   출처: 열린국회정보 Open API (회의록, 국회의원 인적사항, 의안정보) · 21~22대 국토교통위원회·법제사법위원회·행정안전위원회·국정감사 회의록 원문, 국회의원 통합 정보, 22대 의안정보 기준, 2026-07-30 스냅샷. 국토위 22대 전체 회의(인접의제 검색)는 현재 백그라운드로 처리 중이며 결과 확보 시 갱신됩니다.
@@ -1717,17 +1813,152 @@ table.dg-table td.dg-kind{white-space:nowrap;}
 
 <script>
 function pmSwitchView(view){
-  document.getElementById('view-members').style.display = (view==='members') ? '' : 'none';
-  document.getElementById('view-bills').style.display = (view==='bills') ? '' : 'none';
-  document.getElementById('view-decree').style.display = (view==='decree') ? '' : 'none';
+  ['members','bills','decree','notices'].forEach(function(v){
+    var el = document.getElementById('view-' + v);
+    if (el) el.style.display = (v===view) ? '' : 'none';
+  });
   document.querySelectorAll('.view-tab').forEach(function(btn){
     btn.classList.toggle('active', btn.getAttribute('data-view')===view);
   });
   window.scrollTo(0,0);
 }
 
+// 정부 입법예고는 매일 도는 감시(automation/notice_watch.py)가 automation/notices.json
+// 에 쌓는다. 페이지에 값을 박아 두면 갱신할 때마다 이 파일을 고쳐야 하므로 읽어 온다.
+// 파일을 못 읽는 경우(로컬에서 file:// 로 열었을 때 등)에는 탭을 조용히 비워 둔다.
+(function renderNotices(){
+  var list = document.getElementById('notice-cards');
+  if (!list) return;
+
+  function esc(s){
+    return String(s==null?'':s).replace(/[&<>"]/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+    });
+  }
+  // 예고 종료일이 지났으면 의견제출은 이미 닫혔다. 진행중인 것과 갈라 놓는다.
+  function endDate(ed){
+    var m = String(ed||'').match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+    return m ? new Date(+m[1], +m[2]-1, +m[3], 23, 59) : null;
+  }
+  function daysLeft(ed){
+    var d = endDate(ed);
+    if (!d) return null;
+    return Math.ceil((d - new Date()) / 86400000);
+  }
+
+  // 왜 걸렸는지에 따라 확실성이 다르다.
+  //   body    본문에 관심어가 나왔다 — 바로 볼 것
+  //   penalty 지정 법 개정이면서 범칙금·과태료·벌점을 건드린다 — PM 적용 여부 확인 필요
+  //   law     지정 법 개정이지만 본문엔 아무 단서가 없다 — 참고
+  var TIER = {
+    body:    {cls:'support', label:'본문 적중'},
+    penalty: {cls:'pending', label:'제재 기준'},
+    law:     {cls:'merged',  label:'참고'}
+  };
+
+  // 같은 '입법예고'라도 어디서 나온 건지에 따라 볼 곳과 의견 내는 창구가 다르다.
+  // 정부는 부처가 예고하고, 국회는 의원 발의안을 위원회가 예고한다.
+  var SOURCE = {
+    gov:      {label:'정부', desc:'부처'},
+    assembly: {label:'국회', desc:'발의'},
+    local:    {label:'지방', desc:'자치단체'}
+  };
+
+  function card(n){
+    var left = daysLeft(n.ed);
+    var open = (left === null) || left >= 0;
+    var tier = TIER[n.why] || TIER.law;
+    var reason;
+    if (n.why === 'body') {
+      reason = '걸린 표현: ' + (n.hits||[]).map(function(h){
+        return '<span class="ind">' + esc(h) + '</span>'; }).join(' ');
+    } else if (n.why === 'penalty') {
+      reason = '관심 법(' + (n.laws||[]).map(esc).join(', ') + ') 개정이면서 '
+             + (n.penalties||[]).map(function(h){
+                 return '<span class="ind">' + esc(h) + '</span>'; }).join(' ')
+             + ' 을(를) 건드립니다 — 별표에서 PM에 적용되는지 확인해야 합니다.';
+    } else if (n.source === 'assembly') {
+      reason = '관심 법(' + (n.laws||[]).map(esc).join(', ')
+             + ') 개정안이지만 제안이유에는 관심어가 없습니다 — 조문 확인 필요.';
+    } else {
+      reason = '관심 법(' + (n.laws||[]).map(esc).join(', ')
+             + ') 개정이지만 본문엔 관심어가 없습니다 — 별표·첨부 확인 필요.';
+    }
+    var src = SOURCE[n.source || 'gov'] || SOURCE.gov;
+    // 예고기간은 정부만 시작·종료를 함께 준다. 국회는 종료일만 오는 일이 있다.
+    var period = n.st ? (esc(n.st) + ' ~ ' + esc(n.ed)) : ('~ ' + esc(n.ed));
+    return '' +
+      '<div class="bill-card2">' +
+        '<div class="bc-top">' +
+          '<span class="bc-name">' + esc(n.name) + '</span>' +
+          '<span class="st src-' + (n.source || 'gov') + '">' + src.label + '</span>' +
+          '<span class="st ' + tier.cls + '">' + tier.label + '</span>' +
+        '</div>' +
+        '<div class="bc-meta"><b>' + esc(n.office) + '</b>' +
+          (n.lsCls ? ' · ' + esc(n.lsCls) : '') +
+          (n.pntcNo ? ' · 공고 ' + esc(n.pntcNo) : '') +
+          (n.ed ? ' · 예고기간 ' + period : '') +
+          (open && left !== null ? ' · <b>' + left + '일 남음</b>' : '') + '</div>' +
+        '<p class="bc-summary">' + reason + '</p>' +
+        (n.excerpt ? '<p class="bc-stage-detail">' + esc(n.excerpt) + '</p>' : '') +
+        '<a class="bc-link" href="' + esc(n.link) + '" target="_blank" rel="noopener">입법예고 원문 보기 ↗</a>' +
+      '</div>';
+  }
+
+  fetch('automation/notices.json', {cache:'no-store'})
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(data){
+      var all = (data && data.notices) || [];
+      // 감시는 키워드를 넓게 걸어 두었기 때문에 걸린 것이 전부 볼 값어치가 있진 않다.
+      // 매일 알림으로 받아 확인한 뒤 followup 을 켠 건만 이 탭에 올린다.
+      var rows = all.filter(function(n){ return n.followup; });
+      var pending = all.length - rows.length;
+      document.getElementById('notice-count').textContent = rows.length;
+      var stamp = document.getElementById('notice-updated');
+      if (stamp && data.updated){
+        stamp.textContent = '마지막 확인: ' + data.updated + ' · 매일 자동 갱신'
+          + (pending ? ' · 검토 대기 ' + pending + '건' : '');
+      }
+      if (!rows.length){
+        list.innerHTML = '<div class="bill-card2"><p class="bc-summary">' +
+          (pending
+            ? '검토 대기 ' + pending + '건이 있습니다. 알림에서 확인한 뒤 올릴 건을 정해 주세요.'
+            : '팔로업 중인 입법예고가 없습니다.') +
+          '</p></div>';
+        return;
+      }
+
+      // 의견을 낼 수 있는 건이 위에 와야 한다. 진행중은 마감 임박순, 종료분은 최신순.
+      var rank = {body:0, penalty:1, law:2};
+      var open = rows.filter(function(n){ var d = daysLeft(n.ed); return d === null || d >= 0; });
+      var done = rows.filter(function(n){ var d = daysLeft(n.ed); return d !== null && d < 0; });
+      open.sort(function(a,b){
+        var t = (rank[a.why]||9) - (rank[b.why]||9);
+        return t || ((daysLeft(a.ed)||0) - (daysLeft(b.ed)||0));
+      });
+      done.sort(function(a,b){ return String(b.ed).localeCompare(String(a.ed)); });
+
+      var html = '';
+      html += '<h3 class="bill-section-h">의견접수 중 <span class="view-tab-count">' + open.length + '</span></h3>';
+      html += open.length ? open.map(card).join('')
+            : '<div class="bill-card2"><p class="bc-summary">지금 의견을 낼 수 있는 건이 없습니다.</p></div>';
+      if (done.length){
+        html += '<h3 class="bill-section-h">예고 종료 <span class="view-tab-count">' + done.length + '</span></h3>';
+        html += '<p class="bill-section-note">의견제출 기간은 끝났지만, 이후 공포·시행을 따라가려면 남겨 둡니다.</p>';
+        html += done.map(card).join('');
+      }
+      list.innerHTML = html;
+    })
+    .catch(function(){
+      document.getElementById('notice-count').textContent = '·';
+      list.innerHTML = '<div class="bill-card2"><p class="bc-summary">' +
+        '입법예고 목록을 불러오지 못했습니다. 공개 페이지(GitHub Pages)에서 확인해 주세요.' +
+        '</p></div>';
+    });
+})();
+
 var PM_BILLS = [
-  {no:"DD20688", name:"개인형 이동장치의 안전 및 관리에 관한 법률안(대안)", proposer:"국토교통위원장", date:"2025-12-17", link:"https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Z2J5C1I2I1X5C1H7O0E1I1Z2F9U7D4", summary:"12건 병합 최종안(위원회의결안 원문 31p 직접 확인). 대여업 등록제, 최고속도 하향, 나이 요건(시행령 위임)+대여 시 교육이수 확인을 골자로 함 — 운전면허·전용면허 조항은 없음. 도로교통법보다 이 법을 우선 적용(제4조), 대중교통 연계 거치대·주차시설 확충, 대여사업자단체 설립 근거도 포함.", stage:"소위 계속심사", stageDetail:"2025-12-17 국토위 전체회의 대안 의결 → 2025-12-18 헌법재판소 결정 → 2026-01-08 법사위 체계자구 심사 반려 → 국토위 교통법안심사소위 재심사(2026-04-21 제2차, 2026-04-29 제3차) 모두 계속심사로 종료. 소위 처리일·처리결과 공란(2026-08-10 기준). 04-29 소위에 전문위원 수정안(면허 확인 의무 신설 등)이 보고됐으나 의결되지 않음 — 상세는 시행령·하위법령 탭 3번 참조.", stageClass:"pending"},
+  {no:"DD20688", name:"개인형 이동장치의 안전 및 관리에 관한 법률안(대안)", proposer:"국토교통위원장", date:"2025-12-17", link:"https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Z2J5C1I2I1X5C1H7O0E1I1Z2F9U7D4", summary:"12건 병합 최종안(위원회의결안 원문 31p 직접 확인). 대여업 등록제, 최고속도 하향, 나이 요건(시행령 위임)+대여 시 교육이수 확인을 골자로 함 — 운전면허·전용면허 조항은 없음. 도로교통법보다 이 법을 우선 적용(제4조), 대중교통 연계 거치대·주차시설 확충, 대여사업자단체 설립 근거도 포함.", stage:"소위 계속심사", stageDetail:"2025-12-17 국토위 전체회의 대안 의결 → 2025-12-18 헌법재판소 결정 → 2026-01-08 법사위 체계자구 심사 반려 → 국토위 교통법안심사소위 재심사(2026-04-21 제2차, 2026-04-29 제3차) 모두 계속심사로 종료. 2026-11-11 교통소위 제1차 의사일정에 다시 올랐으나 심사 없이 산회 — 여전히 소위 통과 전. 04-29 소위에 전문위원 수정안(면허 확인 의무 신설 등)이 보고됐으나 의결되지 않음 — 상세는 시행령·하위법령 탭 3번 참조.", stageClass:"pending"},
   {no:"2216647", name:"개인형 이동장치의 안전 및 이용 활성화에 관한 법률안", proposer:"이연희의원 등 15인", date:"2026-02-06", link:"https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_R2P6Q0X2Y0X5V1V0U3U8C2D9P4Q4Y2", summary:"번호판 부착 단계적 의무화 + 별도 운전자격 제도 신설 — 12건 병합 이후 가장 최근 재발의된 안.", stage:"소관위 접수", stageDetail:"2026-02-09 소관위 회부, 아직 상정 전.", stageClass:"pending"},
   {no:"2214414", name:"개인형 이동수단의 안전 및 이용 활성화에 관한 법률안", proposer:"한정애의원 등 11인", date:"2025-11-19", link:"https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_V2D5E1C1D1B9B1A5B4W3X2V2U3U1S1", summary:"속도위반 형사처벌 조항을 포함한 표준형 — 등록제·주차·안전요건 등을 두루 규정.", stage:"소관위 대안반영폐기 · 2025-12-17", stageDetail:"소관 상임위(국토교통위원회)에서 대안반영폐기 처리됨.", stageClass:"merged"},
   {no:"2214255", name:"개인형 이동수단의 안전관리 및 운영에 관한 법률안", proposer:"김성원의원 등 10인", date:"2025-11-14", link:"https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_H2F5G1N1M1M3L1L0K3K1G1G0F9D7E5", summary:"도시·군계획, 교통정비계획 등 각종 도시계획에 PM을 제도권 편입 — 도시계획 연계를 특히 강조.", stage:"소관위 대안반영폐기 · 2025-12-17", stageDetail:"소관 상임위(국토교통위원회)에서 대안반영폐기 처리됨.", stageClass:"merged"},
@@ -1772,11 +2003,13 @@ var PM_AMENDMENTS = [
   {no:"2215874", name:"도로교통법 일부개정법률안", proposer:"김상훈의원 등 12인", date:"2026-01-06", committee:"행정안전위원회", link:"https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_G2H5F1E0E2C8D1Z9A5Y6Y1X4V0W2E4", summary:"도로 구간별 속도제한 근거 신설 + 위반 시 처벌 조항 추가.", stage:"소관위 접수", stageDetail:"2026-01-07 소관위 회부, 아직 상정 전.", stageClass:"pending", srcTag:"keyword"},
   {no:"2215923", name:"도로교통법 일부개정법률안", proposer:"김정호의원 등 10인", date:"2026-01-08", committee:"행정안전위원회", link:"https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_L2J6I0J1Q0R5P1Q4O0P1N5V0W1U3U7", summary:"최고속도 20km/h 하향 + 보도통행 원칙 전환 + 대여업자 방치 관리책임 강화.", stage:"소관위 접수", stageDetail:"2026-01-09 소관위 회부, 아직 상정 전.", stageClass:"pending", srcTag:"keyword"},
   {no:"2216141", name:"도로교통법 일부개정법률안", proposer:"김희정의원 등 11인", date:"2026-01-19", committee:"행정안전위원회", link:"https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_Q2R6Q0Q1O0P5N0O9W0U7V5T2T9S9T4", summary:"개인형 이동장치의 종류(전동킥보드·전동이륜평행차 등)를 법률에 구체적으로 명시.", stage:"소관위 심사중", stageDetail:"2026-03-10 상임위 상정, 소위 심사중.", stageClass:"pending", srcTag:"keyword"},
-  {no:"2219322", name:"도로교통법 일부개정법률안", proposer:"서명옥의원 등 10인", date:"2026-06-18", committee:"행정안전위원회", link:"https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_L2J6K0I4J2H8P1Q1O2P8N1O1M7U8U7", summary:"음주운전 기준 강화(0.03%→0.02%) + PM 음주운전을 자동차와 동일 수준으로 처벌.", stage:"소관위 접수", stageDetail:"2026-07-01 소관위 회부, 아직 상정 전.", stageClass:"pending", srcTag:"keyword"},
+  {no:"2219322", name:"도로교통법 일부개정법률안", proposer:"서명옥의원 등 10인", date:"2026-06-18", committee:"행정안전위원회", link:"https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_L2J6K0I4J2H8P1Q1O2P8N1O1M7U8U7", summary:"음주운전 기준 강화(0.03%→0.02%) + PM 음주운전을 자동차와 동일 수준으로 처벌.", stage:"소관위 심사중", stageDetail:"2026-07-01 소관위 회부. 2026-11-16 행안위 전체회의 제11차 안건 제230항 상정 — 진행단계가 심사중으로 바뀌었습니다.", stageClass:"pending", srcTag:"keyword"},
   {no:"2219510", name:"도로교통법 일부개정법률안", proposer:"김종양의원 등 10인", date:"2026-06-25", committee:"행정안전위원회", link:"https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_A2B6J0K6I1H9H1F1G3O1P3N3L1M2K6", summary:"대여용 PM 무단방치 시 대여사업자의 수거조치 의무화.", stage:"소관위 접수", stageDetail:"2026-07-01 소관위 회부, 아직 상정 전.", stageClass:"pending", srcTag:"keyword"},
   {no:"2219599", name:"도로교통법 일부개정법률안", proposer:"이재관의원 등 11인", date:"2026-06-29", committee:"행정안전위원회", link:"https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_S2T6R0S4Q1R4Z1X5X1W5X1V8V2E9C3", summary:"제동장치 없는 픽시자전거의 어린이 운전을 보호자 책임으로 금지(PM 직접 규율 아님, 간접 관련).", stage:"소관위 접수", stageDetail:"2026-07-01 소관위 회부, 아직 상정 전.", stageClass:"pending", srcTag:"keyword"},
-  {no:"2219714", name:"도로교통법 일부개정법률안", proposer:"김태호의원 등 10인", date:"2026-07-02", committee:"행정안전위원회", link:"https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_N2N6J0K2I0J3H1I7G4O1P5N3O8M5M9", summary:"어린이보호구역 내 자전거·PM 주정차 특례를 폐지.", stage:"소관위 접수", stageDetail:"2026-07-03 소관위 회부, 아직 상정 전.", stageClass:"pending", srcTag:"keyword"},
+  {no:"2219714", name:"도로교통법 일부개정법률안", proposer:"김태호의원 등 10인", date:"2026-07-02", committee:"행정안전위원회", link:"https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_N2N6J0K2I0J3H1I7G4O1P5N3O8M5M9", summary:"어린이보호구역 내 자전거·PM 주정차 특례를 폐지.", stage:"소관위 심사중", stageDetail:"2026-07-03 소관위 회부. 2026-11-16 행안위 전체회의 제11차 안건 제234항 상정 — 진행단계가 심사중으로 바뀌었습니다.", stageClass:"pending", srcTag:"keyword"},
   {no:"2220225", name:"자전거 이용 활성화에 관한 법률 일부개정법률안", proposer:"박정현의원 등 12인", date:"2026-07-29", committee:"행정안전위원회", link:"https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2S6S0A6B1Z7A1Y3X4X4T4U2S8S5R7", summary:"무단방치 자전거 처분 요건 완화(조례 지정 장소 확대, '통행방해' 요건 삭제) — 자전거 한정, PM 직접 언급 없음(간접 관련).", stage:"소관위 접수", stageDetail:"2026-07-30 소관위 회부, 아직 상정 전.", stageClass:"pending", srcTag:"indirect"},
+  {no:"2220424", name:"자전거 이용 활성화에 관한 법률 일부개정법률안", proposer:"이준석의원 등 10인", date:"2026-08-04", committee:"행정안전위원회", link:"https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_N2L6L0K7L1J5R1R4Q2R5P1P7O0W9W5", summary:"일반 자전거에 모터·배터리를 달아 안전요건에 부적합한 전기자전거로 개조하는 행위를 금지 대상에 명시하고 벌칙 정비 — KC 미인증 개조차의 속도 초과·배터리 화재 위험이 근거. PM 직접 언급 없음(간접 관련).", stage:"소관위 심사중", stageDetail:"2026-08-04 발의. 2026-11-16 행안위 전체회의 제11차 안건 제24항 상정 — 진행단계가 심사중으로 바뀌었습니다.", stageClass:"pending", srcTag:"indirect"},
+  {no:"2221403", name:"도로교통법 일부개정법률안", proposer:"조승환의원 등 10인", date:"2026-09-16", committee:"행정안전위원회", link:"https://likms.assembly.go.kr/bill/billDetail.do?billId=PRC_U2V6T0T8B2A4A1Y4Z3Y9Y4G3E3F4D4", summary:"공유 PM 대여사업자에게 안전관리 책임 부과 — 이용자 운전면허 보유 확인 의무(무면허 이용 허용 시 과태료), 대여 시 안전모 착용·동승자 탑승 금지 고지, 주정차 금지구역에 무단방치된 대여용 장치의 지체 없는 수거 의무화(안 제55조의2 및 제160조제1항제10~12호 신설).", stage:"소관위 접수", stageDetail:"2026-09-16 발의, 소관위 접수 — 아직 상정 전.", stageClass:"pending", srcTag:"keyword"},
 ];
 
 (function renderBills(){
@@ -2152,5 +2385,97 @@ var REV_LABEL = {deleted:"위임 소멸", changed:"위임 내용 변경", kept:"
       }).join('') +
       '</tbody>' +
     '</table>';
+})();
+
+// 의원 이름을 국회 개인 페이지로 연결한다.
+//
+// 주소는 https://www.assembly.go.kr/members/22nd/<영문이름> 꼴인데, 영문 표기가
+// 사람마다 달라서 로마자 규칙으로 만들 수 없다 — 같은 '정'씨도 정동만은 JEONG,
+// 정일영은 CHUNG 이고, 박용갑은 KAB, 복기왕은 KIWANG 이다. 그래서 ALLNAMEMBER 의
+// 영문명으로 주소를 만든 뒤 전부 눌러서 200 인 것만 아래에 넣었다
+// (automation/member_link_probe.py, 2026-11-05 확인).
+//
+// 없는 사람은 이름이 그냥 글자로 남는다. 22대 의원이 아닌 사람(재선 실패·의원직
+// 상실 9명)은 22대 페이지가 없으니 링크가 없는 게 맞다. 기관 카드도 대상이 아니다.
+// 김희정·박성민·신성범은 동명이인 행까지 훑어도 200 인 주소를 못 찾아 비워 뒀다.
+//
+// 카드 마크업이 두 가지다 — 스탠스가 있는 의원은 .member-name, 없는 의원은
+// compact 카드의 .cname 이다. 처음에 .member-name 만 봐서 스탠스 없는 의원
+// 22명이 통째로 빠졌다. 둘 다 훑는다.
+var MEMBER_LINKS = {
+  "강대식":"KANGDAESIK",
+  "강득구":"KANGDEUKGU",
+  "고동진":"KOHDONGJIN",
+  "김교흥":"KIMKYOHEUNG",
+  "김남근":"KIMNAMGEUN",
+  "김미애":"KIMMIAE",
+  "김상훈":"KIMSANGHOON",
+  "김성원":"KIMSUNGWON",
+  "김성회":"KIMSUNGHOI",
+  "김영배":"KIMYOUNGBAE",
+  "김은혜":"KIMEUNHYE",
+  "김정재":"KIMJUNGJAE",
+  "김종양":"KIMJONGYANG",
+  "맹성규":"MAENGSUNGKYU",
+  "모경종":"MOGYEONGJONG",
+  "문정복":"MOONJEONGBOG",
+  "문진석":"MOONJINSEOG",
+  "민홍철":"MINHONGCHUL",
+  "박상혁":"PARKSANGHYUK",
+  "박형수":"PARKHYEUNGSOO",
+  "배준영":"BAEJUNEYOUNG",
+  "복기왕":"BOKKIWANG",
+  "부승찬":"BOOSEUNGCHAN",
+  "서범수":"SUHBUMSOO",
+  "서영교":"SEOYOUNGKYO",
+  "손명수":"SONMYOUNGSOO",
+  "송기헌":"SONGKIHUN",
+  "송석준":"SONGSEOGJUN",
+  "송언석":"SONGEONSEOG",
+  "신영대":"SHINYEONGDAE",
+  "안태준":"ANTAEJUN",
+  "엄태영":"EOMTAEYOUNG",
+  "염태영":"YEOMTAEYOUNG",
+  "유상범":"YOOSANGBUM",
+  "유의동":"YUEUIDONG",
+  "윤종군":"YOONJONGKUN",
+  "윤종오":"YOONJONGO",
+  "윤준병":"YOONJOONBYEONG",
+  "이만희":"LEEMANHEE",
+  "이연희":"LEEYEONHEE",
+  "이용선":"LEEYONGSUN",
+  "이해식":"LEEHAESIK",
+  "임호선":"LIMHOSEON",
+  "장경태":"JANGKYUNGTAE",
+  "장종태":"CHANGJONGTAE",
+  "전용기":"JEONYONGGI",
+  "정동만":"JEONGDONGMAN",
+  "정일영":"CHUNGILYOUNG",
+  "정점식":"JEONGJEOMSIG",
+  "정준호":"JEONGJUNHO",
+  "정희용":"JUNGHEEYONG",
+  "조인철":"CHOINCHEUL",
+  "진성준":"JINSUNGJOON",
+  "천준호":"CHEONJUNHO",
+  "한정애":"HANJEOUNGAE",
+  "한준호":"HANJUNHO",
+  "허영":"HUHYOUNG",
+  "홍기원":"HONGKEEWON",
+  "황운하":"HWANGUNHA",
+  "황희":"HWANGHEE"
+};
+
+(function linkMemberNames(){
+  var base = 'https://www.assembly.go.kr/members/22nd/';
+  Array.prototype.forEach.call(document.querySelectorAll('.member-name, .cname'), function(el){
+    // 한 카드에 여러 명이 ' · ' 로 묶인 경우가 있다(공동발의자 묶음 카드).
+    var parts = el.textContent.split(' · ');
+    if (!parts.some(function(p){ return MEMBER_LINKS[p.trim()]; })) return;
+    el.innerHTML = parts.map(function(p){
+      var name = p.trim(), slug = MEMBER_LINKS[name];
+      if (!slug) return name;
+      return '<a href="' + base + slug + '" target="_blank" rel="noopener">' + name + '</a>';
+    }).join(' · ');
+  });
 })();
 </script>

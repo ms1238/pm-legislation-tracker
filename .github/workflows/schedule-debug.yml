@@ -1,0 +1,167 @@
+# 진단용 — 손으로만 실행한다.
+# 상태 파일을 쓰지 않고 커밋도 슬랙 알림도 하지 않는다. 읽고 출력만 한다.
+name: 진단 (국회 일정 · 입법예고)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "무엇을 볼지"
+        required: true
+        default: ping
+        type: choice
+        options:
+          - ping          # 입법예고 서버가 러너에서 닿는지 한 건만 물어본다
+          - probe         # 목록을 쪽 크기별로 재 본다(어느 크기부터 막히는지)
+          - inspect       # 입법예고 한 건을 열어 본문·첨부 판정을 본다
+          - sweep         # 감시를 통째로 시험 실행한다(슬랙·상태파일 없이)
+          - schedule      # 국회 일정 조회 진단
+          - bills         # 신규 의안 탐지 진단(BILL_NAME 필터·최근 도로교통법 발의)
+          - trend         # 추적 의안 동향 한눈에 보기(단계·상정·일정·검토보고서)
+          - reports       # 검토보고서 수집 확인(의안정보시스템 페이지 파싱)
+          - browser       # 브라우저로 띄워 JS 가 부르는 주소를 관찰(진단 전용)
+          - memberlink    # 의원 카드에 걸 국회 홈페이지 주소 찾기(눌러서 200 확인)
+          - ordin         # 자치법규(지방) 입법예고 API가 있는지 알아본다
+          - minutes       # 회의록·상정·일정 API가 주는 칸 확인(seq 에 날짜를 넣으면 그날 일정)
+          - agenda        # 회의 전에 안건을 볼 수 있는 곳 찾기(seq 에 회의 날짜)
+      seq:
+        description: "inspect 일 때 열어볼 입법예고 번호(ogLmPpSeq)"
+        required: false
+        type: string
+      limit:
+        description: "sweep 일 때 읽을 최대 건수(비우면 제한 없음)"
+        required: false
+        type: string
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+
+      - name: Python 준비
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 국회 일정 조회 진단
+        if: ${{ inputs.mode == 'schedule' }}
+        env:
+          PYTHONUNBUFFERED: "1"
+          ASSEMBLY_API_KEY: ${{ secrets.ASSEMBLY_API_KEY }}
+        run: python automation/schedule_debug.py
+
+      - name: 회의록·상정·일정 API 칸 확인
+        if: ${{ inputs.mode == 'minutes' }}
+        env:
+          PYTHONUNBUFFERED: "1"
+          ASSEMBLY_API_KEY: ${{ secrets.ASSEMBLY_API_KEY }}
+          PROBE_DAY: ${{ inputs.seq }}
+        run: |
+          pip install --quiet -r automation/requirements.txt
+          python automation/minutes_probe.py "$PROBE_DAY"
+
+      - name: 회의 전 안건 출처 찾기
+        if: ${{ inputs.mode == 'agenda' }}
+        env:
+          PYTHONUNBUFFERED: "1"
+          ASSEMBLY_API_KEY: ${{ secrets.ASSEMBLY_API_KEY }}
+          PROBE_DAY: ${{ inputs.seq }}
+        run: python automation/agenda_probe.py "$PROBE_DAY"
+
+      - name: 의원 홈페이지 주소 찾기
+        if: ${{ inputs.mode == 'memberlink' }}
+        env:
+          PYTHONUNBUFFERED: "1"
+          ASSEMBLY_API_KEY: ${{ secrets.ASSEMBLY_API_KEY }}
+        run: python automation/member_link_probe.py ${{ inputs.seq }}
+
+      - name: 브라우저로 의안 페이지 관찰
+        if: ${{ inputs.mode == 'browser' }}
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          pip install --quiet playwright
+          playwright install --with-deps chromium
+          python automation/browser_probe.py "${{ inputs.seq }}"
+
+      - name: 검토보고서 수집 확인
+        if: ${{ inputs.mode == 'reports' }}
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python automation/review_watch_test.py
+          if [ -n "${{ inputs.seq }}" ]; then
+            python automation/review_watch.py --dump "${{ inputs.seq }}"
+            echo "--- 데이터 엔드포인트 두드려 보기 ---"
+            python automation/review_watch.py --api "${{ inputs.seq }}"
+            echo "--- 문서 목록 주소 찾기 ---"
+            python automation/review_watch.py --docs "${{ inputs.seq }}"
+            echo "--- 브라우저가 부르던 주소 그대로 ---"
+            python automation/review_watch.py --info "${{ inputs.seq }}"
+          else
+            python automation/review_watch.py ${{ inputs.limit || 6 }}
+          fi
+
+      - name: 추적 의안 동향 점검
+        if: ${{ inputs.mode == 'trend' }}
+        env:
+          PYTHONUNBUFFERED: "1"
+          ASSEMBLY_API_KEY: ${{ secrets.ASSEMBLY_API_KEY }}
+        run: python automation/trend_probe.py
+
+      - name: 신규 의안 탐지 진단
+        if: ${{ inputs.mode == 'bills' }}
+        env:
+          PYTHONUNBUFFERED: "1"
+          ASSEMBLY_API_KEY: ${{ secrets.ASSEMBLY_API_KEY }}
+        run: |
+          if [ -n "${{ inputs.seq }}" ]; then
+            python automation/bill_probe.py --summary "${{ inputs.seq }}"
+          else
+            python automation/bill_search_test.py
+            python automation/bill_probe.py
+          fi
+
+      # 아래 셋은 저장소 시크릿의 OC를 쓴다. 입력으로 받으면 실행 기록에 값이
+      # 그대로 남아서, 시크릿이 있는 지금은 그럴 이유가 없다.
+      - name: 입법예고 서버 확인(한 건만)
+        if: ${{ inputs.mode == 'ping' }}
+        env:
+          PYTHONUNBUFFERED: "1"
+          LAWMAKING_OC: ${{ secrets.LAWMAKING_OC }}
+        run: python automation/notice_watch.py --ping
+
+      - name: 목록 쪽 크기 재보기
+        if: ${{ inputs.mode == 'probe' }}
+        env:
+          PYTHONUNBUFFERED: "1"
+          LAWMAKING_OC: ${{ secrets.LAWMAKING_OC }}
+        run: python automation/notice_watch.py --probe
+
+      - name: 입법예고 한 건 열어보기
+        if: ${{ inputs.mode == 'inspect' }}
+        env:
+          PYTHONUNBUFFERED: "1"
+          LAWMAKING_OC: ${{ secrets.LAWMAKING_OC }}
+        run: python automation/notice_watch.py --inspect "${{ inputs.seq }}"
+
+      - name: 자치법규 입법예고 API 조사
+        if: ${{ inputs.mode == 'ordin' }}
+        env:
+          PYTHONUNBUFFERED: "1"
+          LAWMAKING_OC: ${{ secrets.LAWMAKING_OC }}
+        run: python automation/ordin_probe.py
+
+      - name: 감시 시험 실행(슬랙·상태파일 없이)
+        if: ${{ inputs.mode == 'sweep' }}
+        env:
+          PYTHONUNBUFFERED: "1"
+          LAWMAKING_OC: ${{ secrets.LAWMAKING_OC }}
+          ASSEMBLY_API_KEY: ${{ secrets.ASSEMBLY_API_KEY }}
+        run: |
+          ARGS="--dry-run"
+          if [ -n "${{ inputs.limit }}" ]; then ARGS="$ARGS --limit ${{ inputs.limit }}"; fi
+          python automation/notice_watch.py $ARGS
