@@ -1354,5 +1354,70 @@
         "sess": "제439회국회(정기회)"
       }
     ]
+  },
+  {
+    "checked_at": "2026-12-05T17:42:54.164704+09:00",
+    "changes": [
+      {
+        "type": "member_committee_change",
+        "name": "강대식",
+        "old_committee": "국토교통위원회, 예산결산특별위원회",
+        "new_committee": "국토교통위원회, 예산결산특별위원회, 지방주도성장을 위한 초광역권전략산업특구 특별위원회"
+      },
+      {
+        "type": "member_committee_change",
+        "name": "강득구",
+        "old_committee": "기후위기 특별위원회, 국토교통위원회",
+        "new_committee": "국토교통위원회"
+      },
+      {
+        "type": "member_committee_change",
+        "name": "김성회",
+        "old_committee": "순직 해병 수사 방해 및 사건 은폐 등의 진실규명을 위한 국정조사특별위원회, 기후위기 특별위원회, 국방위원회, 예산결산특별위원회, 제9회전국동시지방선거투표용지부족사태등국민참정권침해진상규명및선거관리개혁을위한국정조사특별위원회, 국회운영위원회",
+        "new_committee": "순직 해병 수사 방해 및 사건 은폐 등의 진실규명을 위한 국정조사특별위원회, 국방위원회, 예산결산특별위원회, 국회운영위원회"
+      },
+      {
+        "type": "member_committee_change",
+        "name": "김영배",
+        "old_committee": "제9회전국동시지방선거투표용지부족사태등국민참정권침해진상규명및선거관리개혁을위한국정조사특별위원회, 행정안전위원회",
+        "new_committee": "행정안전위원회"
+      },
+      {
+        "type": "member_committee_change",
+        "name": "김은혜",
+        "old_committee": "제9회전국동시지방선거투표용지부족사태등국민참정권침해진상규명및선거관리개혁을위한국정조사특별위원회, 국토교통위원회",
+        "new_committee": "국토교통위원회"
+      },
+      {
+        "type": "member_committee_change",
+        "name": "박상혁",
+        "old_committee": "정무위원회",
+        "new_committee": "정무위원회, 지방주도성장을 위한 초광역권전략산업특구 특별위원회"
+      },
+      {
+        "type": "member_committee_change",
+        "name": "서범수",
+        "old_committee": "기후위기 특별위원회, 제9회전국동시지방선거투표용지부족사태등국민참정권침해진상규명및선거관리개혁을위한국정조사특별위원회, 교육위원회",
+        "new_committee": "교육위원회"
+      },
+      {
+        "type": "member_committee_change",
+        "name": "염태영",
+        "old_committee": "기후위기 특별위원회, 국토교통위원회",
+        "new_committee": "국토교통위원회"
+      },
+      {
+        "type": "member_committee_change",
+        "name": "이해식",
+        "old_committee": "제9회전국동시지방선거투표용지부족사태등국민참정권침해진상규명및선거관리개혁을위한국정조사특별위원회, 행정안전위원회",
+        "new_committee": "행정안전위원회"
+      },
+      {
+        "type": "member_committee_change",
+        "name": "전용기",
+        "old_committee": "순직 해병 수사 방해 및 사건 은폐 등의 진실규명을 위한 국정조사특별위원회, 제9회전국동시지방선거투표용지부족사태등국민참정권침해진상규명및선거관리개혁을위한국정조사특별위원회, 국회운영위원회, 국토교통위원회",
+        "new_committee": "순직 해병 수사 방해 및 사건 은폐 등의 진실규명을 위한 국정조사특별위원회, 국회운영위원회, 국토교통위원회"
+      }
+    ]
   }
 ]
