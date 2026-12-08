@@ -1438,5 +1438,36 @@
         "sess": "제439회국회(정기회)"
       }
     ]
+  },
+  {
+    "checked_at": "2026-12-08T20:37:44.206469+09:00",
+    "changes": [
+      {
+        "type": "bill_new_meeting",
+        "bill_no": "2215206",
+        "name": "도로교통법 일부개정법률안",
+        "conf_id": "N054923",
+        "conf_knd": "상임위원회 회의록",
+        "sess": "제439회",
+        "dgr": "제2차",
+        "date": "20261207",
+        "down_url": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57873",
+        "where": "행정안전위원회 법안심사제2소위원회"
+      },
+      {
+        "type": "new_schedule",
+        "date": "2026-12-08",
+        "committee": "행정안전위원회",
+        "content": "제439회국회(정기회) 제7차 법안심사제1소위원회",
+        "sess": "제439회국회(정기회)"
+      },
+      {
+        "type": "new_schedule",
+        "date": "2026-12-08",
+        "committee": "법제사법위원회",
+        "content": "제439회국회(정기회) 제16차 전체회의",
+        "sess": "제439회국회(정기회)"
+      }
+    ]
   }
 ]
