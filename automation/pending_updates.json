@@ -1492,5 +1492,27 @@
         "new_committee": "순직 해병 수사 방해 및 사건 은폐 등의 진실규명을 위한 국정조사특별위원회, 국회운영위원회, 행정안전위원회"
       }
     ]
+  },
+  {
+    "checked_at": "2026-12-15T00:09:50.209192+09:00",
+    "changes": [
+      {
+        "type": "minutes_published",
+        "conf_id": "N054923",
+        "sess": "제439회",
+        "dgr": "제2차",
+        "date": "20261207",
+        "where": "행정안전위원회 법안심사제2소위원회",
+        "down_url": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57873",
+        "bills": [
+          "2215206"
+        ],
+        "hits": 13,
+        "speakers": [
+          "경찰청",
+          "전문"
+        ]
+      }
+    ]
   }
 ]
