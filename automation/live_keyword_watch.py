@@ -16,6 +16,7 @@ GitHub Actions 에서는 돌리지 않는다. 유튜브가 데이터센터 IP �
     python live_keyword_watch.py "https://youtu.be/…" # 직접 지정
     python live_keyword_watch.py --update             # 저장소의 최신 버전으로 바꾸기
     python live_keyword_watch.py --install-startup    # 윈도우 로그인 때 자동으로 켜기(--uninstall-startup)
+    python live_keyword_watch.py --transcribe "https://youtu.be/…" 이름   # 알림 없이 받아쓰기만
 
 원격 지정: 이 저장소의 automation/live_target.txt 에 유튜브 주소를 한 줄에 하나씩 적어 두면,
 (서울시의회 등 유튜브가 아닌 생중계는 .m3u8 스트림 주소를 그대로 적는다)
@@ -58,7 +59,7 @@ import collections, json, os, queue, re, subprocess, sys, threading, time, trace
 import speech_recognition as sr
 import yt_dlp
 
-VERSION = "2026.12.14-1"            # 슬랙 시작 메시지와 새 버전 알림에 쓴다
+VERSION = "2026.12.14-2"            # 슬랙 시작 메시지와 새 버전 알림에 쓴다
 
 # ==================== [ 설정 ] ====================
 YOUTUBE_URL = "https://www.youtube.com/watch?v=nCAVxaqGiVM"   # 원격 지정도 명령줄 주소도 없을 때
@@ -1714,11 +1715,12 @@ def _stdin_listener():
     request_stop()
 
 
-def child_main(label, url):
+def child_main(label, url, listen_stdin=True):
     """감시 프로세스: 방송 하나를 맡는다. 관리 프로세스가 띄우고 끈다."""
     global SLOT_LABEL, REMOTE_ON
     SLOT_LABEL, REMOTE_ON = label, False
-    threading.Thread(target=_stdin_listener, daemon=True).start()
+    if listen_stdin:                   # 관리 프로세스가 'stop' 을 보내는 통로(혼자 켰을 땐 Ctrl+C 로 끈다)
+        threading.Thread(target=_stdin_listener, daemon=True).start()
     refresh_keywords()
     load_roster()
     load_speaker_state(url)
@@ -2110,18 +2112,32 @@ def install_startup(on=True):
     return 0
 
 
+def run_child(label, url, listen_stdin=True):
+    try:
+        child_main(label, url, listen_stdin)
+    except KeyboardInterrupt:
+        # Ctrl+C 는 같은 창의 관리 프로세스와 감시 프로세스에 함께 간다 — 기다리던 알림과
+        # 요약을 보내고 끈다(관리 프로세스는 최대 1분 기다린다).
+        log("Ctrl+C — 기다리던 알림과 요약을 보내고 끕니다.")
+        request_stop()
+        finalize(stt_queue, "Ctrl+C 로 종료", wait=25)
+        sys.exit(0)
+
+
 if __name__ == "__main__":
     args = [a.strip() for a in sys.argv[1:]]
     if args[:1] == ["--child"] and len(args) >= 3:
-        try:
-            child_main(args[1], args[2])
-        except KeyboardInterrupt:
-            # Ctrl+C 는 같은 창의 관리 프로세스와 감시 프로세스에 함께 간다 — 기다리던 알림과
-            # 요약을 보내고 끈다(관리 프로세스는 최대 1분 기다린다).
-            log("Ctrl+C — 기다리던 알림과 요약을 보내고 끕니다.")
-            request_stop()
-            finalize(stt_queue, "Ctrl+C 로 종료", wait=25)
-            sys.exit(0)
+        run_child(args[1], args[2])
+    elif args[:1] == ["--transcribe"] and any(a.startswith("http") for a in args[1:]):
+        # 슬랙·텔레그램 없이 방송 하나를 받아써서 기록 폴더(드라이브)에만 남긴다. 원격 지정·
+        # 두 번 켜기 잠금과 상관없어서 국감 감시와 함께 켜 둘 수 있다. 끝내려면 Ctrl+C.
+        SLACK_WEBHOOK = TELEGRAM_TOKEN = ""
+        url = next(a for a in args[1:] if a.startswith("http"))
+        label = clean_label(" ".join(a for a in args[1:] if a != url)) or "받아쓰기"
+        log(f"📝 알림 없이 받아쓰기만 합니다 — {os.path.join(LOG_DIR, time.strftime('live_log_%Y-%m-%d'))}"
+            f"_{label}.txt (끝내려면 Ctrl+C)")
+        keep_awake()
+        run_child(label, url, listen_stdin=False)
     elif args[:1] == ["--update"]:
         sys.exit(self_update())
     elif args[:1] == ["--install-startup"]:
