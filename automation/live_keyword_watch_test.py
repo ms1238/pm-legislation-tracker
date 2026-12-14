@@ -103,6 +103,14 @@ def test_units():
     check("스트림은 시점 링크 없음", m.moment_link(time.time(), meta) == (None, None)
           and "링크를 만들 수 없습니다" in m.link_line({"link": (None, None)}))
     check("시의회 방송엔 국회의원 이름 보정 안 함", m.snap_name("목용", meta) is None)
+    real_rc = m.remote_check
+    m.remote_check = lambda last, path=None, branch=None: (
+        "ok", "sha", "https://ms.smc.seoul.kr/cast/viewer/live.do?key=1")
+    SENT.clear()
+    desired = m.initial_targets(None)[0]
+    m.remote_check = real_rc
+    check("쓸 수 있는 주소가 없으면 기본 방송을 열지 않고 안내", desired == {}
+          and any("m3u8" in x for x in SENT), str((desired, SENT)))
     check("1부·2부 같은 회의", m.session_key(TITLE1) == m.session_key(TITLE2) == ("국토위", (26, 10, 7)))
     check("다른 날은 다른 회의", m.session_key(TITLE1) != m.session_key(TITLE1.replace("26.10.7.", "26.10.8.")))
 
