@@ -58,7 +58,7 @@ import collections, json, os, queue, re, subprocess, sys, threading, time, trace
 import speech_recognition as sr
 import yt_dlp
 
-VERSION = "2026.11.03-1"            # 슬랙 시작 메시지와 새 버전 알림에 쓴다
+VERSION = "2026.12.14-1"            # 슬랙 시작 메시지와 새 버전 알림에 쓴다
 
 # ==================== [ 설정 ] ====================
 YOUTUBE_URL = "https://www.youtube.com/watch?v=nCAVxaqGiVM"   # 원격 지정도 명령줄 주소도 없을 때
@@ -1857,8 +1857,7 @@ class Supervisor:
     def on_remote(self, text):
         stop, items, bad = parse_targets(text)
         for why, ln in bad:
-            reason = ("채널 주소라서(그 채널의 다른 생중계에 붙을 수 있음) — 특정 방송 링크를 주세요"
-                      if why == "channel" else "유튜브 주소나 .m3u8 스트림 주소가 아니라서")
+            reason = BAD_LINE_REASON[why]
             log(f"⚠️ 원격 지정 무시: {ln[:80]} — {reason}")
             send_slack(f"⚠️ 원격 지정의 한 줄을 무시했습니다 — {reason}.\n`{ln[:80]}`")
         if not stop and not items:
@@ -1911,6 +1910,12 @@ class Supervisor:
             self._stop_many(list(self.children))
 
 
+BAD_LINE_REASON = {
+    "channel": "채널 주소라서(그 채널의 다른 생중계에 붙을 수 있음) — 특정 방송 링크를 주세요",
+    "invalid": "유튜브 주소나 .m3u8 스트림 주소가 아니라서 — 웹페이지 주소라면 그 페이지에서 "
+               "F12 → Network → 'm3u8' 로 찾은 스트림 주소를 넣어 주세요"}
+
+
 def initial_targets(cli_url):
     """시작할 때 원격 지정을 읽어 처음 들을 방송을 정한다. (원하는 대상, sha, 본문, apply_first)."""
     text, sha = None, None
@@ -1934,8 +1939,12 @@ def initial_targets(cli_url):
         stop, items, bad = parse_targets(text)
         for why, ln in bad:
             log(f"⚠️ 원격 지정의 이 줄은 쓸 수 없습니다: {ln[:80]}")
+            send_slack(f"⚠️ 원격 지정의 한 줄을 무시했습니다 — {BAD_LINE_REASON[why]}.\n`{ln[:80]}`")
         if stop or items:
             return Supervisor.wanted(stop, items), sha, text, False
+        # 쓸 수 있는 주소가 없으면 엉뚱한 기본 방송을 열지 않고, 링크가 바뀔 때까지 기다린다.
+        log("⏳ 원격 지정에 쓸 수 있는 주소가 없습니다 — 링크 파일이 바뀌면 시작합니다.")
+        return {}, sha, text, False
     return Supervisor.wanted(False, [("", YOUTUBE_URL)]), sha, text, apply_first and text is None
 
 
