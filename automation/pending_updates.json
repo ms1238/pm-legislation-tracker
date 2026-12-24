@@ -1584,5 +1584,17 @@
         "excerpt": ""
       }
     ]
+  },
+  {
+    "checked_at": "2026-12-24T16:00:12.730426+09:00",
+    "changes": [
+      {
+        "type": "stage_change",
+        "bill_no": "2224255",
+        "name": "도로교통법 일부개정법률안",
+        "old_stage": "정보없음",
+        "new_stage": "소관위 접수"
+      }
+    ]
   }
 ]
