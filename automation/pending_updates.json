@@ -1596,5 +1596,22 @@
         "new_stage": "소관위 접수"
       }
     ]
+  },
+  {
+    "checked_at": "2026-12-25T16:19:28.026731+09:00",
+    "changes": [
+      {
+        "type": "new_meeting_hit",
+        "kind": "국정감사",
+        "conf_id": "N054621",
+        "committee": "행정안전위원회",
+        "sub_committee": null,
+        "date": "2026-10-22",
+        "speakers": [
+          "김예지"
+        ],
+        "down_url": "https://record.assembly.go.kr/assembly/viewer/minutes/download/pdf.do?id=57465"
+      }
+    ]
   }
 ]
