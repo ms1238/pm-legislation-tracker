@@ -496,7 +496,7 @@
       "seen_conf_ids": []
     }
   },
-  "last_full_scan": "2026-12-29",
+  "last_full_scan": "2026-12-30",
   "known_bill_nos": [
     "DD20688",
     "2216647",
@@ -550,9 +550,7 @@
     "2224255"
   ],
   "last_meeting_scan": "2026-11-16",
-  "seen_schedule_keys": [
-    "2026-12-29|본회의|제440-3차(의사일정)"
-  ],
+  "seen_schedule_keys": [],
   "seed_bill_nos": [],
   "not_pm_bill_nos": [
     "2221383",
